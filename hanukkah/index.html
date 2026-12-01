@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>חידון האורים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&family=Secular+One&display=swap">
+<link rel="stylesheet" href="../engine/style.css">
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+window.GAME = {
+  id: "hanukkah",
+  title: "חידון האורים",
+  subtitle: "טריוויה משפחתית של חנוכה: סיפור החג, מנהגים, אוכל, שירים וסביבון",
+  theme: "",
+  levels: true,
+  letters: ["נ", "ג", "ה", "פ"],
+  customLabel: "שאלות של המשפחה",
+  finalTitle: "נס גדול היה פה!",
+  defaults: { count: 15, level: "mix", time: 20 }
+};
+</script>
+<script src="questions.js"></script>
+<script src="../engine/peerjs.min.js"></script>
+<script src="../engine/qrcode.js"></script>
+<script src="../engine/common.js"></script>
+<script src="../engine/host.js"></script>
+</body>
+</html>

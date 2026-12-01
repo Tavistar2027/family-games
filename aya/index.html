@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>החידון של איה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&family=Secular+One&display=swap">
+<link rel="stylesheet" href="../engine/style.css">
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+window.GAME = {
+  id: "aya",
+  title: "החידון של איה",
+  subtitle: "כמה טוב אתם מכירים את ילדת יום ההולדת?",
+  theme: "birthday",
+  levels: false,
+  letters: null,
+  customLabel: "על איה",
+  customTitle: "עוד שאלות על איה",
+  finalTitle: "מזל טוב איה! 🎂",
+  defaults: { count: 10, time: 20, speed: false }
+};
+</script>
+<script src="questions.js"></script>
+<script src="../engine/peerjs.min.js"></script>
+<script src="../engine/qrcode.js"></script>
+<script src="../engine/common.js"></script>
+<script src="../engine/host.js"></script>
+</body>
+</html>
