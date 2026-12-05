@@ -79,13 +79,13 @@
     }
     if (s.t === "question") {
       if (s.answered != null) {
-        app.innerHTML = wrap('<div class="pcenter"><div class="pbtn c' + s.answered + '" style="min-height:7rem;width:9rem">' + SHAPES[s.answered] + "</div><h1>ענית!</h1><div class=\"muted\">מחכים לכולם 🤞</div></div>");
+        app.innerHTML = wrap('<div class="pcenter"><h1>ענית!</h1><div class="pq" style="font-size:1.5rem">' + esc(s.opts[s.answered]) + "</div><div class=\"muted\">מחכים לכולם 🤞</div></div>");
         return;
       }
       if (s.qn !== lastQn) { lastQn = s.qn; qEnd = Date.now() + s.remain; if (navigator.vibrate) navigator.vibrate(30); }
       app.innerHTML = wrap('<div class="pstat"><span>' + esc(s.av) + " " + esc(s.name) + '</span><span>⏳ <b id="psec"></b></span></div>' +
         '<div class="pq">' + esc(s.q) + "</div>" +
-        '<div class="pbtns">' + s.opts.map((o, i) => '<button class="pbtn c' + i + '" data-i="' + i + '">' + SHAPES[i] + "<span>" + esc(o) + "</span></button>").join("") + "</div>");
+        '<div class="pbtns one">' + s.opts.map((o, i) => '<button class="pbtn c' + i + '" data-i="' + i + '"><span>' + esc(o) + "</span></button>").join("") + "</div>");
       app.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
         const i = Number(b.dataset.i);
         SFX.tap(); if (navigator.vibrate) navigator.vibrate(40);

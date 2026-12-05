@@ -70,30 +70,52 @@
   }
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 
-  // מנגינת רקע מקורית, ואלס עדין של תיבת נגינה (ממוחזר בלולאה)
-  const MEL = [[62,1],[65,1],[69,1],[74,2],[72,1],[70,1],[69,1],[67,1],[69,3],[67,1],[70,1],[74,1],[72,2],[70,1],[69,1],[67,1],[64,1],[62,3],
-               [65,1],[69,1],[72,1],[77,2],[76,1],[74,1],[72,1],[70,1],[69,3],[70,1],[74,1],[79,1],[77,2],[76,1],[74,1],[73,1],[76,1],[74,3]];
-  const ROOTS = [50,50,43,45,43,41,45,50,41,41,46,41,43,50,45,50];
-  const melAt = {}; (function () { let b = 0; MEL.forEach(([m, d]) => { melAt[b] = m; b += d; }); })();
+  // מנגינות רקע מקוריות. בוחרים מהתפריט שבפינה.
+  const TRACKS = {
+    calm:   { name: "צלילים רגועים", pads: true, beat: 0.8 },
+    bells:  { name: "פעמונים מנצנצים", bells: true, beat: 0.6 },
+    waltz:  { name: "ואלס עדין", beat: 0.5, bpb: 3, oct: 12, len: 1.2, type: "sine", g: 0.08,
+      mel: [[62,1],[65,1],[69,1],[74,2],[72,1],[70,1],[69,1],[67,1],[69,3],[67,1],[70,1],[74,1],[72,2],[70,1],[69,1],[67,1],[64,1],[62,3],
+            [65,1],[69,1],[72,1],[77,2],[76,1],[74,1],[72,1],[70,1],[69,3],[70,1],[74,1],[79,1],[77,2],[76,1],[74,1],[73,1],[76,1],[74,3]],
+      roots: [50,50,43,45,43,41,45,50,41,41,46,41,43,50,45,50] },
+    bouncy: { name: "קפיצי ושמח", beat: 0.3, bpb: 4, oct: 0, len: 0.3, type: "triangle", g: 0.07,
+      mel: [[72,1],[76,1],[79,1],[76,1],[77,1],[76,1],[74,2],[72,1],[74,1],[76,1],[79,1],[81,2],[79,2],[77,1],[76,1],[74,1],[72,1],[74,1],[76,1],[74,2],[72,1],[67,1],[69,1],[71,1],[72,4]],
+      roots: [48,48,41,48,41,48,43,48] }
+  };
+  Object.values(TRACKS).forEach(t => { if (!t.mel) return; t.at = {}; let b = 0; t.mel.forEach(([m, d]) => { t.at[b] = m; b += d; }); });
+  const PADS = [[60,64,67],[57,60,64],[53,57,60],[55,59,62]];
+  const PENT = [72,74,76,79,81,84,86,88];
+  let track = sst.get("track", "calm"); if (!TRACKS[track] && track !== "off") track = "calm";
   let musicOn = false, mTimer = null, mNext = 0, mBeat = 0;
-  const BEAT = 0.43;
   function musicStep() {
     const a = audio(); if (!a) return;
+    const T = TRACKS[track]; if (!T) return;
     while (mNext < a.currentTime + 0.3) {
-      const b = mBeat % 48, bar = Math.floor(b / 3), inBar = b % 3, r = ROOTS[bar];
-      if (melAt[b] != null) { const f = mtof(melAt[b] + 12); note(f, mNext, 1.3, "sine", 0.12, musicBus, 0.005); note(f * 2, mNext, 0.5, "sine", 0.035, musicBus, 0.005); }
-      if (inBar === 0) note(mtof(r), mNext, 1.1, "triangle", 0.11, musicBus, 0.02);
-      else note(mtof(r + 12 + (inBar === 1 ? 7 : 3 + (ROOTS[bar] === 41 || ROOTS[bar] === 46 ? 1 : 0))), mNext, 0.4, "triangle", 0.035, musicBus, 0.01);
-      mNext += BEAT; mBeat++;
+      const i = mBeat;
+      if (T.pads) {
+        if (i % 4 === 0) { const ch = PADS[(i / 4) % 4]; ch.forEach(m => note(mtof(m), mNext, 3.4, "sine", 0.035, musicBus, 0.7)); note(mtof(ch[0] - 12), mNext, 3.4, "sine", 0.05, musicBus, 0.5); }
+        if (i % 4 === 2 && Math.random() < .6) note(mtof(PENT[(Math.random() * PENT.length) | 0]), mNext, 1.8, "sine", 0.025, musicBus, 0.01);
+      } else if (T.bells) {
+        if (Math.random() < .5) note(mtof(PENT[(Math.random() * PENT.length) | 0]), mNext, 2.2, "sine", 0.045, musicBus, 0.005);
+        if (i % 8 === 0) note(mtof(i % 16 === 0 ? 48 : 45), mNext, 4.5, "sine", 0.05, musicBus, 0.8);
+      } else {
+        const total = T.roots.length * T.bpb, b = i % total, bar = Math.floor(b / T.bpb), inBar = b % T.bpb, r = T.roots[bar];
+        if (T.at[b] != null) { const f = mtof(T.at[b] + T.oct); note(f, mNext, T.len, T.type, T.g, musicBus, 0.005); note(f * 2, mNext, T.len * .4, "sine", T.g * .25, musicBus, 0.005); }
+        if (inBar === 0) note(mtof(r), mNext, T.beat * 2.2, "triangle", 0.09, musicBus, 0.02);
+        else if (T.bpb === 4 && inBar === 2) note(mtof(r + 7), mNext, T.beat * 1.5, "triangle", 0.06, musicBus, 0.02);
+        else if (T.bpb === 3) note(mtof(r + 19), mNext, 0.35, "triangle", 0.025, musicBus, 0.01);
+      }
+      mNext += T.beat; mBeat++;
     }
   }
   const Music = {
     start() {
-      const a = audio(); if (!a || musicOn) return;
+      const a = audio(); if (!a || musicOn || track === "off") return;
       musicOn = true; mNext = a.currentTime + 0.1; mBeat = 0;
       mTimer = setInterval(musicStep, 60); updateUI();
     },
     stop() { musicOn = false; clearInterval(mTimer); updateUI(); },
+    choose(t) { track = t; sst.set("track", t); Music.stop(); if (t !== "off") Music.start(); },
     level(x) { if (musicBus) musicBus.gain.setTargetAtTime(0.55 * x, ac.currentTime, 0.4); },
     get on() { return musicOn; }
   };
@@ -122,18 +144,17 @@
     ui.querySelector("#mute").textContent = muted ? "🔇" : "🔊";
     ui.querySelector("#mute").setAttribute("aria-label", muted ? "הפעלת צליל" : "השתקה");
     ui.querySelector("#vol").value = String(Math.round(vol * 100));
-    ui.querySelector("#mus").classList.toggle("on", musicOn);
   }
   function mountSoundUI(opts) {
     ui = document.createElement("div"); ui.className = "soundui";
     ui.innerHTML = '<button id="mute" type="button"></button><input id="vol" type="range" min="0" max="100" aria-label="עוצמת קול">' +
-      (opts && opts.music ? '<button id="mus" type="button" aria-label="מוזיקת רקע">🎵</button>' : "");
+      (opts && opts.music ? '<label class="trk">🎵<select id="trk" aria-label="מוזיקת רקע">' + Object.keys(TRACKS).map(k => '<option value="' + k + '">' + TRACKS[k].name + "</option>").join("") + '<option value="off">בלי מוזיקה</option></select></label>' : "");
     document.body.appendChild(ui);
     ui.querySelector("#mute").onclick = () => { audio(); muted = !muted; applyVol(); updateUI(); if (!muted && opts && opts.music && !musicOn) Music.start(); };
     ui.querySelector("#vol").oninput = e => { audio(); vol = Number(e.target.value) / 100; muted = vol === 0; applyVol(); updateUI(); };
-    const mb = ui.querySelector("#mus"); if (mb) mb.onclick = () => { audio(); if (musicOn) { Music.stop(); sst.set("music", false); } else { Music.start(); sst.set("music", true); } };
+    const tk = ui.querySelector("#trk"); if (tk) { tk.value = track; tk.onchange = () => { audio(); Music.choose(tk.value); }; }
     updateUI();
-    if (opts && opts.music) document.addEventListener("pointerdown", () => { audio(); if (!musicOn && !muted && sst.get("music", true)) Music.start(); }, { once: true });
+    if (opts && opts.music) document.addEventListener("pointerdown", () => { audio(); if (!musicOn && !muted) Music.start(); }, { once: true });
   }
 
   function confetti(ms) {

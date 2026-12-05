@@ -148,7 +148,7 @@
     S.qi++;
     if (S.qi >= S.qs.length) return finish();
     const q = S.qs[S.qi];
-    S.phase = "read"; S.answers = {}; S.localOk = {}; S.gained = {};
+    S.phase = "read"; S.tvPick = null; S.answers = {}; S.localOk = {}; S.gained = {};
     S.readMs = Math.min(8000, Math.max(3500, 2000 + q.q.length * 60));
     Music.level(1);
     render(); broadcast();
@@ -190,7 +190,9 @@
       if (g) anyOk = true;
       S.gained[p.pid] = g; p.score += g;
     });
-    SFX.reveal(); if (anyOk) setTimeout(SFX.good, 900);
+    SFX.reveal();
+    if (S.tvPick != null) setTimeout(S.tvPick === S.correctPos ? SFX.good : SFX.bad, 900);
+    else if (anyOk) setTimeout(SFX.good, 900);
     Music.level(1);
     render(); broadcast();
   }
@@ -214,7 +216,7 @@
     let dots = "";
     if (S.qs.length && S.phase !== "lobby") {
       const n = S.qs.length;
-      if (n <= 20) for (let i = 0; i < n; i++) dots += '<i class="' + (i < S.qi ? "done" : i === S.qi ? "now" : "") + '"></i>';
+      if (n <= 10) for (let i = 0; i < n; i++) dots += '<i class="' + (i < S.qi ? "done" : i === S.qi ? "now" : "") + '"></i>';
       else dots = "שאלה " + (S.qi + 1) + " מתוך " + n;
     }
     return '<div class="top"><span class="brand">' + esc(G.title) + '</span><span class="prog" aria-label="שאלה ' + (S.qi + 1) + " מתוך " + S.qs.length + '">' + dots + "</span><span>" + (right || "") + "</span></div>";
@@ -255,14 +257,15 @@
   }
 
   function tile(q, pos, cls, extra) {
-    return '<div class="ans c' + pos + " " + (cls || "") + '">' + SHAPES[pos] + '<span class="txt">' + esc(q.a[S.order[pos]]) + "</span>" + (extra || "") + "</div>";
+    return '<button type="button" class="ans c' + pos + " " + (cls || "") + '" data-pos="' + pos + '"><span class="txt">' + esc(q.a[S.order[pos]]) + "</span>" + (extra || "") + "</button>";
   }
   function renderRead() {
     const q = S.qs[S.qi];
     app.innerHTML = '<div class="screen readscreen">' + top("") +
-      '<div class="readcard"><div class="qart">' + artFor(q) + '</div><div class="qtext">' + esc(q.q) + "</div></div>" +
+      '<div class="readcard" id="readcard" style="cursor:pointer"><div class="qart">' + artFor(q) + '</div><div class="qtext">' + esc(q.q) + "</div></div>" +
       '<div style="display:flex;flex-direction:column;align-items:center;gap:1.4vh"><div class="readhint">קוראים את השאלה… התשובות מגיעות</div>' +
       '<div class="readbar"><i style="animation-duration:' + S.readMs + 'ms"></i></div></div></div>';
+    document.getElementById("readcard").onclick = () => { clearTimeout(S.readT); showAnswers(); };
   }
   function answeredCount() { return Object.keys(S.answers).length; }
   function updateCount() {
@@ -282,6 +285,7 @@
       '<div class="answers">' + q.a.map((_, pos) => tile(q, pos)).join("") + "</div></div>";
     updateCount();
     document.getElementById("skip").onclick = reveal;
+    app.querySelectorAll("[data-pos]").forEach(b => b.onclick = () => { S.tvPick = Number(b.dataset.pos); reveal(); });
   }
   function renderReveal() {
     const q = S.qs[S.qi];
@@ -291,7 +295,7 @@
     const ok = players().filter(p => S.gained[p.pid] > 0);
     const locals = players().filter(p => p.local);
     app.innerHTML = '<div class="screen rvscreen">' + top("") + qcard(q) +
-      '<div class="answers">' + q.a.map((_, pos) => tile(q, pos, pos === S.correctPos ? "win" : "dim",
+      '<div class="answers">' + q.a.map((_, pos) => tile(q, pos, pos === S.correctPos ? "win" : pos === S.tvPick ? "wrong" : "dim",
         hasPhones ? '<span class="votes">' + votes[pos] + "</span>" : "")).join("") + "</div>" +
       '<div class="footer"><div class="info">' +
       (q.f ? '<div class="fact">' + ART.bulb + "<span>" + esc(q.f) + "</span></div>" : "") +
