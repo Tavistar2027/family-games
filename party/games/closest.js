@@ -72,7 +72,7 @@
       "בטלוויזיה מופיעה שאלה שהתשובה עליה היא <b>מספר</b>, למשל: כמה נרות מדליקים בכל חנוכה?",
       "כל אחד כותב בטלפון את הניחוש שלו. <b>לא צריך לדעת, רק לנחש!</b>",
       "על המסך רואים את כל הניחושים על קו, ואז נוחתת התשובה האמיתית.",
-      "הכי קרוב: <b>3 נקודות</b>, שני: 2, שלישי: 1. פגיעה בול? <b>עוד 2 נקודות בונוס!</b>"
+      "הכי קרוב: <b>300 נקודות</b>, שני: 200, שלישי: 100. פגיעה בול? <b>עוד 200 בונוס!</b>"
     ],
     settings: [
       { k: "rounds", label: "כמה שאלות", def: 8, opts: [[5, "5"], [8, "8"], [12, "12"]] },
@@ -97,7 +97,7 @@
         const ent = Object.entries(g).map(([pid, n]) => ({ pid, n, d: Math.abs(n - q.n) })).sort((a, b) => a.d - b.d);
         const dists = [...new Set(ent.map(e => e.d))];
         const got = {};
-        ent.forEach(e => { const rank = dists.indexOf(e.d); const p = (rank < 3 ? 3 - rank : 0) + (e.d === 0 ? 2 : 0); if (p) { c.add(e.pid, p); got[e.pid] = p; } });
+        ent.forEach(e => { const rank = dists.indexOf(e.d); const p = ((rank < 3 ? 3 - rank : 0) + (e.d === 0 ? 2 : 0)) * 100; if (p) { c.add(e.pid, p); got[e.pid] = p; } });
         // ----- קו המספרים (לפני החשיפה בלי התשובה, כדי לא לרמוז) -----
         let pos, useLog;
         const pinsHtml = showAns => {

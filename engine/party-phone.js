@@ -11,6 +11,7 @@
   }
   const wrap = (s, h) => '<div class="pscreen party">' + head(s) + h.replace(/(^|[\s>"(])\+(\d+)/g, "$1\u2066+$2\u2069") + "</div>";
   function send(val) { if (!cur || cur.sent) return; sendFn({ t: "in", key: cur.key, val }); }
+  function sendLive(val) { if (!cur) return; sendFn({ t: "live", key: cur.key, val }); }
   function lock(msg) { cur.sent = true; clearInterval(tmr); autoSend = null; render.app.innerHTML = wrap(cur, '<div class="pcenter"><div class="me">' + (cur.sentEmoji || "✅") + "</div><h1>" + esc(msg || "נשלח!") + '</h1><div class="muted">' + esc(cur.sentSub || "מסתכלים על הטלוויזיה 📺") + "</div></div>"); }
 
   function startTimer() {
@@ -31,6 +32,7 @@
     const sig = s.k + "|" + s.sent + "|" + (s.errN || 0);
     if (sig === lastSig && document.querySelector(".pscreen.party")) { // רק עדכון קטן: ניקוד וכו'
       const st = document.querySelector(".pstat"); if (st && (s.sent || s.ms == null)) st.outerHTML = head(s);
+      cur = Object.assign(cur || {}, s); if (V[s.v] && V[s.v].update) V[s.v].update(s);
       return;
     }
     const sameView = cur && cur.k === s.k && !s.sent;
@@ -106,7 +108,7 @@
       cv.style.width = w + "px"; cv.style.height = H + "px"; wrapEl.style.width = w + "px"; cv.width = w * dpr; cv.height = H * dpr;
       const g = cv.getContext("2d"); g.scale(dpr, dpr); g.lineCap = "round"; g.lineJoin = "round";
       const k = w / 1000;
-      let strokes = [], curS = null, color = cols[0], lockedOne = false;
+      let strokes = [], curS = null, color = cols[0], lockedOne = false, lastLive = 0;
       const width = one ? 12 : 11;
       function redraw() {
         g.clearRect(0, 0, w, H);
@@ -120,17 +122,35 @@
       cv.onpointermove = e => {
         if (!curS) return; const [x, y] = pt(e), p = curS.p, lx = p[p.length - 2], ly = p[p.length - 1];
         if (Math.hypot(x - lx, y - ly) < 5) return; p.push(x, y); redraw();
+        if (s.live && Date.now() - lastLive > 250) { lastLive = Date.now(); sendLive(pack()); }
       };
-      const up = () => { if (!curS) return; curS = null; document.getElementById("psend").disabled = false; if (one) { lockedOne = true; flash("יפה! שולחים, או מוחקים ומנסים שוב"); } };
+      const up = () => { if (!curS) return; curS = null; if (s.live) sendLive(pack()); document.getElementById("psend").disabled = false; if (one) { lockedOne = true; flash("יפה! שולחים, או מוחקים ומנסים שוב"); } };
       cv.onpointerup = up; cv.onpointercancel = up;
       cv.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
       function flash(t) { const m = document.getElementById("padmsg"); if (m) { m.textContent = t; m.classList.remove("shake"); void m.offsetWidth; m.classList.add("shake"); } }
-      document.getElementById("undo").onclick = () => { SFX.tap(); if (one) { strokes = []; lockedOne = false; flash("שימו את האצבע ותציירו בלי להרים!"); } else strokes.pop(); redraw(); document.getElementById("psend").disabled = !strokes.length; };
+      document.getElementById("undo").onclick = () => { SFX.tap(); if (one) { strokes = []; lockedOne = false; flash("שימו את האצבע ותציירו בלי להרים!"); } else strokes.pop(); redraw(); if (s.live) sendLive(pack()); document.getElementById("psend").disabled = !strokes.length; };
       render.app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { color = b.dataset.c; render.app.querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x === b)); SFX.tap(); });
       const pack = () => ({ a: H / w, s: strokes.map(st => ({ c: st.c, w: st.w, p: st.p.slice(0, 1200) })) });
       document.getElementById("psend").onclick = () => { if (!strokes.length) return; SFX.tap(); send(pack()); lock("הציור נשלח!"); };
       autoSend = () => { send(pack()); lock(strokes.length ? "הציור נשלח!" : "נגמר הזמן"); };
     }
+  };
+
+  // ניחושים חופשיים: אפשר לשלוח כמה שרוצים, רואים אילו אותיות במקום הנכון
+  const paint = g => g.c.map((ch, i) => '<i class="' + (g.ok[i] ? "g" : "") + '">' + esc(ch) + "</i>").join("");
+  V.guess = function (s) {
+    render.app.innerHTML = wrap(s, prompt(s) + '<div class="blanks" id="blanks">' + esc(s.blanks || "") + "</div>" +
+      '<div id="gstate"></div><form class="pform" id="pf"><div class="numrow"><input id="pin" maxlength="24" autocomplete="off" enterkeyhint="send" placeholder="מה זה? כותבים ניחוש…"></div>' +
+      '<button class="btn" id="psend">ניחוש!</button></form><div class="glist" id="glist"></div>');
+    const inp = document.getElementById("pin");
+    document.getElementById("pf").onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; SFX.tap(); sendLive(v); inp.value = ""; inp.focus(); };
+    V.guess.update(s);
+  };
+  V.guess.update = function (s) {
+    const L = document.getElementById("glist"), st = document.getElementById("gstate"), f = document.getElementById("pf");
+    if (!L) return;
+    L.innerHTML = (s.guesses || []).slice().reverse().map(g => '<div class="gw">' + paint(g) + "</div>").join("");
+    if (s.solved) { if (f) f.remove(); st.innerHTML = '<div class="pcenter"><div class="me">🎉</div><h1>ניחשת!</h1><div class="pbigword">' + esc(s.answer || "") + "</div></div>"; if (!V.guess.cheered) { V.guess.cheered = s.k; SFX.good(); } }
   };
 
   window.PartyPhone = { render };

@@ -17,66 +17,96 @@
   ];
 
   PARTY.register({
-    id: "oneline", icon: "✏️", title: "קו אחד", short: "מציירים בלי להרים את האצבע", min: 2,
+    id: "oneline", icon: "✏️", title: "קו אחד", short: "מציירים בקו אחד, כולם מנחשים בלייב", min: 2,
     finalTitle: "אמני הקו האחד!",
     rules: [
-      "כל אחד מקבל בטלפון <b>מילה סודית</b> משלו.",
-      "מציירים אותה <b>בקו אחד</b>: שמים אצבע ולא מרימים עד הסוף!",
-      "הציורים מופיעים בטלוויזיה אחד אחד, וכולם מנחשים מה זה מתוך 4 אפשרויות.",
-      "ניחוש נכון = נקודה. וגם הצייר מקבל נקודה על כל מי שהצליח לנחש (עד 3)."
+      "בכל תור מישהו אחר מצייר. הוא מקבל בטלפון <b>מילה סודית</b> ומצייר אותה <b>בקו אחד</b>: שמים אצבע ולא מרימים, ואסור לעבור פעמיים על אותו קו!",
+      "הציור מופיע בטלוויזיה <b>בזמן אמת</b>, וכולם מנחשים מהטלפון: כותבים מה שרוצים, כמה פעמים שרוצים.",
+      "כל הניחושים מופיעים על המסך. <b>אות במקום הנכון נצבעת בירוק</b>, והקווים מראים כמה אותיות יש במילה.",
+      "רק מי שניחש נכון מקבל נקודות: <b>ככל שמנחשים מהר יותר, יותר נקודות</b> (עד 1,000). והצייר מקבל 150 על כל מי שהצליח לנחש."
     ],
     settings: [
-      { k: "rounds", label: "כמה סבבים", def: 1, opts: [[1, "סבב אחד"], [2, "שני סבבים"]] },
-      { k: "time", label: "זמן לציור", def: 25, opts: [[15, "15 שניות"], [25, "25 שניות"], [40, "40 שניות"]] }
+      { k: "rounds", label: "כמה סבבים", def: 1, opts: [[1, "כל אחד מצייר פעם אחת"], [2, "פעמיים"]] },
+      { k: "time", label: "זמן לכל ציור", def: 60, opts: [[45, "45 שניות"], [60, "דקה"], [90, "דקה וחצי"]] }
     ],
     async run(c) {
       const { esc } = c;
-      for (let rd = 0; rd < (c.gs.rounds || 1); rd++) {
-        const ps = c.players;
-        const words = c.pick(WORDS, ps.length, "oneline", { share: 0.4 }).map(x => x.w);
-        const pool = WORDS.map(x => typeof x === "string" ? x : x.w);
-        const mine = {}; ps.forEach((p, i) => mine[p.pid] = words[i % words.length]);
-        c.tv(c.top(c.gs.rounds > 1 ? "סבב " + (rd + 1) : "") + '<div class="olintro"><div class="olicon">✏️</div><h2>כולם מציירים עכשיו!</h2><p class="muted big">בקו אחד, בלי להרים את האצבע</p>' +
-          '<div class="tgwho" id="tgwho">' + ps.map(p => '<span class="pchip" data-p="' + esc(p.pid) + '"><span class="av">' + esc(p.av) + '</span><span class="nm">' + esc(p.name) + "</span></span>").join("") + "</div></div>" + c.timerRow(), "olscreen");
-        c.SFX.open();
-        const art = await c.collect({
-          ms: (c.gs.time || 25) * 1000, grace: 2500,
-          view: pid => ({ v: "draw", mode: "one", aspect: 1, badge: "✏️ המילה הסודית שלך", prompt: mine[pid], sentTitle: "הציור נשלח!", sentEmoji: "🎨" }),
-          onIn: pid => { c.SFX.answerIn(); const el = document.querySelector('#tgwho [data-p="' + pid + '"]'); if (el) el.classList.add("done"); }
-        });
-        const list = c.shuffle(Object.keys(art).filter(pid => art[pid] && art[pid].s && art[pid].s.length));
-        if (!list.length) { c.tv(c.top() + '<div class="olintro"><h2>אף אחד לא צייר… 🙈</h2></div><div class="navrow"><span></span><button class="btn big" id="next">ממשיכים</button></div>'); await c.next(); continue; }
-        for (let i = 0; i < list.length; i++) {
-          const artist = list[i], right = mine[artist];
-          const opts = c.shuffle([right, ...c.shuffle([...new Set(pool)].filter(w => w !== right)).slice(0, 3)]);
-          const frame = dur => '<div class="olframe">' + PARTY.drawingSVG(art[artist], { dur }) + "</div>";
-          c.tv(c.top("ציור " + (i + 1) + " מתוך " + list.length) + '<div class="olguess">' + frame(3.2) +
-            '<div class="olopts">' + opts.map(o => '<div class="olopt">' + esc(o) + "</div>").join("") + "</div></div>" + c.timerRow(), "olscreen");
-          c.SFX.whoosh();
-          const g = await c.collect({
-            who: c.players.map(p => p.pid).filter(pid => pid !== artist), ms: 18000,
-            view: () => ({ v: "choice", prompt: "מה צויר בטלוויזיה?", opts }),
-            idle: () => ({ v: "wait", emoji: "🎨", title: "זה הציור שלך!", sub: "אסור לרמוז 🤫" })
+      const FIN = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+      const letters = w => [...String(w)].filter(ch => /[א-תa-zA-Z0-9]/.test(ch));
+      const nl = ch => FIN[ch] || ch.toLowerCase();
+      const blanksOf = w => [...String(w)].map(ch => ch === " " ? "   " : /[א-תa-zA-Z0-9]/.test(ch) ? "_" : ch).join(" ");
+      const judge = (guess, word) => {
+        const g = letters(guess), t = letters(word).map(nl);
+        const ok = g.map((ch, i) => t[i] != null && nl(ch) === t[i]);
+        return { c: g, ok, hit: g.length === t.length && ok.every(Boolean) };
+      };
+      const paint = g => g.c.map((ch, i) => '<i class="' + (g.ok[i] ? "g" : "") + '">' + esc(ch) + "</i>").join("");
+      const total = c.gs.rounds || 1;
+      for (let rd = 0; rd < total; rd++) {
+        const order = c.shuffle(c.players.map(p => p.pid));
+        const words = c.pick(WORDS, order.length, "oneline", { share: 0.4 }).map(x => x.w);
+        for (let t = 0; t < order.length; t++) {
+          const artist = order[t], word = words[t % words.length];
+          if (!c.player(artist)) continue;
+          // ----- מי מצייר עכשיו -----
+          c.tv(c.top("ציור " + (t + 1) + " מתוך " + order.length) + '<div class="olintro"><div class="olicon">✏️</div><h2>' + esc(c.av(artist)) + " " + esc(c.name(artist)) + ' מצייר/ת!</h2><p class="muted big">כולם מוכנים לנחש בטלפון</p></div>' +
+            '<div class="navrow"><span></span><button class="btn big" id="next">▶ מתחילים</button></div>', "olscreen");
+          c.show("*", { v: "wait", k: "olwho" + rd + t, emoji: "✏️", title: c.name(artist) + " מצייר/ת עכשיו", sub: "תכף מנחשים!" });
+          c.show(artist, { v: "wait", k: "olme" + rd + t, emoji: "🤫", title: "תורך לצייר!", sub: "כשלוחצים \"מתחילים\" בטלוויזיה, תקבל/י מילה סודית" });
+          c.SFX.open();
+          await c.next();
+          // ----- ציור וניחושים בזמן אמת -----
+          let art = null;
+          const G = {}, solved = [], won = {}; const T0 = Date.now(), TMS = (c.gs.time || 60) * 1000;
+          const guessers = () => c.players.map(p => p.pid).filter(pid => pid !== artist);
+          const feed = () => guessers().map(pid => {
+            const mine = G[pid] || [], last = mine[mine.length - 1];
+            const k = solved.indexOf(pid);
+            return '<div class="olrow ' + (k >= 0 ? "ok" : "") + '"><span class="av">' + esc(c.av(pid)) + '</span><span class="nm">' + esc(c.name(pid)) + "</span>" +
+              (k >= 0 ? '<span class="olgot">✓ ניחש/ה! <bdi dir="ltr">+' + won[pid] + "</bdi></span>" : last ? '<span class="olfeed">' + paint(last) + "</span>" : '<span class="muted">חושב/ת…</span>') + "</div>";
+          }).join("");
+          c.tv(c.top("ציור " + (t + 1) + " מתוך " + order.length) + '<div class="ollive"><div class="olframe" id="olframe"></div>' +
+            '<div class="olside"><div class="olblanks">' + esc(blanksOf(word)) + '</div><div class="olby">מצייר/ת: ' + esc(c.av(artist)) + " <b>" + esc(c.name(artist)) + '</b></div><div class="olfeedbox" id="olfeed">' + feed() + "</div></div></div>" +
+            c.timerRow("⏭ מספיק"), "olscreen");
+          const upd = () => { const f = document.getElementById("olfeed"); if (f) f.innerHTML = feed(); };
+          await c.round({
+            ms: (c.gs.time || 60) * 1000,
+            view: pid => pid === artist
+              ? { v: "draw", mode: "one", live: true, aspect: 1, badge: "✏️ המילה הסודית שלך", prompt: word, hint: "קו אחד! לא מרימים את האצבע ולא עוברים פעמיים על אותו קו", sentTitle: "הציור נשלח!", sentEmoji: "🎨" }
+              : { v: "guess", badge: "🤔 מה " + c.name(artist) + " מצייר/ת?", blanks: blanksOf(word), guesses: [] },
+            onLive: (pid, val, end, final) => {
+              if (pid === artist) {
+                if (val && val.s) { art = val; const fr = document.getElementById("olframe"); if (fr) fr.innerHTML = PARTY.drawingSVG(art); }
+                if (final) c.patch(pid, { sent: true });
+                return;
+              }
+              if (typeof val !== "string" || solved.includes(pid)) return;
+              const j = judge(val.slice(0, 24), word);
+              if (!j.c.length) return;
+              (G[pid] = G[pid] || []).push(j);
+              if (j.hit) {
+                solved.push(pid); won[pid] = Math.round((300 + 700 * Math.max(0, 1 - (Date.now() - T0) / TMS)) / 10) * 10; c.add(pid, won[pid]);
+                c.SFX.good(); c.patch(pid, { guesses: G[pid], solved: true, answer: word });
+                if (solved.length >= guessers().filter(q => c.player(q) && c.player(q).online).length) setTimeout(end, 1200);
+              } else { c.SFX.answerIn(); c.patch(pid, { guesses: G[pid].slice(-6) }); }
+              upd();
+            }
           });
-          const okP = Object.keys(g).filter(pid => opts[g[pid]] === right);
-          okP.forEach(pid => c.add(pid, 1));
-          c.add(artist, Math.min(3, okP.length));
-          c.tv(c.top("ציור " + (i + 1) + " מתוך " + list.length) + '<div class="olguess">' + frame(0) +
-            '<div class="olopts">' + opts.map(o => {
-              const n = Object.values(g).filter(x => opts[x] === o).length;
-              return '<div class="olopt ' + (o === right ? "win" : "dim") + '">' + esc(o) + (n ? '<span class="votes">' + n + "</span>" : "") + "</div>";
-            }).join("") + '<div class="olby">צייר/ה: ' + esc(c.av(artist)) + " <b>" + esc(c.name(artist)) + "</b>" + (okP.length ? " · +" + Math.min(3, okP.length) : "") + "</div>" +
-            '<div class="marks">' + (okP.length ? okP.map(pid => '<span class="mark ok">' + esc(c.av(pid)) + " " + esc(c.name(pid)) + " +1</span>").join("") : '<span class="mark">אף אחד לא ניחש 😅</span>') + "</div></div></div>" +
-            '<div class="navrow"><span></span><button class="btn big" id="next">' + (i === list.length - 1 ? "מי מוביל?" : "לציור הבא ⏭") + "</button></div>", "olscreen");
-          c.SFX.reveal(); if (okP.length) setTimeout(c.SFX.good, 800);
+          c.add(artist, 150 * solved.length);
+          // ----- חשיפה -----
+          c.tv(c.top("ציור " + (t + 1) + " מתוך " + order.length) + '<div class="ollive"><div class="olframe">' + (art ? PARTY.drawingSVG(art) : "") + "</div>" +
+            '<div class="olside"><div class="olanswer">' + esc(word) + '</div><div class="olby">צייר/ה: ' + esc(c.av(artist)) + " <b>" + esc(c.name(artist)) + "</b>" + (solved.length ? " · +" + 150 * solved.length : "") + "</div>" +
+            '<div class="marks">' + (solved.length ? solved.map((pid, k) => '<span class="mark ok">' + esc(c.av(pid)) + " " + esc(c.name(pid)) + " +" + won[pid] + "</span>").join("") : '<span class="mark">אף אחד לא ניחש 😅</span>') + "</div></div></div>" +
+            '<div class="navrow"><span></span><button class="btn big" id="next">' + (t === order.length - 1 ? "מי מוביל?" : "לציור הבא ⏭") + "</button></div>", "olscreen");
+          c.SFX.reveal();
           c.players.forEach(p => {
-            if (p.pid === artist) return c.show(p.pid, { v: "wait", k: "olr" + rd + i, emoji: okP.length ? "🎨" : "🙈", title: okP.length + " ניחשו את הציור שלך", sub: okP.length ? "+" + Math.min(3, okP.length) + " נקודות" : "" });
-            const ok = okP.includes(p.pid);
-            c.show(p.pid, { v: "wait", k: "olr" + rd + i, emoji: ok ? "🎉" : "😅", title: ok ? "נכון! +1" : "זה היה…", big: right });
+            if (p.pid === artist) return c.show(p.pid, { v: "wait", k: "olr" + rd + t, emoji: solved.length ? "🎨" : "🙈", title: solved.length + " ניחשו את הציור שלך", sub: solved.length ? "+" + 150 * solved.length + " נקודות" : "" });
+            const k = solved.indexOf(p.pid);
+            c.show(p.pid, { v: "wait", k: "olr" + rd + t, emoji: k >= 0 ? "🎉" : "😅", title: k >= 0 ? "ניחשת! +" + won[p.pid] : "זה היה…", big: word });
           });
           await c.next();
         }
-        await c.scoreboard(null, rd === (c.gs.rounds || 1) - 1);
+        await c.scoreboard(null, rd === total - 1);
       }
     }
   });

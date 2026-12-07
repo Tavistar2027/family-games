@@ -30,7 +30,7 @@
     finalTitle: "אלופי הפינג פונג!",
     rules: [
       "כולם רואים בטלפון <b>אות וקטגוריה</b>, למשל: ס · חיות. ספירה לאחור 3, 2, 1… ומתחילים!",
-      "כל קבוצה (או שחקן) בתורה כותבת מילה מתאימה <b>לפני שהטיימר נגמר</b>. המילה מופיעה על המסך ו<b>שווה נקודה</b>.",
+      "כל קבוצה (או שחקן) בתורה כותבת מילה מתאימה <b>לפני שהטיימר נגמר</b>. המילה מופיעה על המסך ו<b>שווה 100 נקודות</b>.",
       "מילה שכבר נאמרה לא נחשבת. לא הספקתם? <b>התור עובר אוטומטית</b> לקבוצה הבאה.",
       "<b>הסיבוב נגמר כשאף צד כבר לא מוצא מילה</b>, ואז מקבלים אות וקטגוריה חדשות. מילה לא מתאימה? לוחצים \"פסילה\" בטלוויזיה."
     ],
@@ -90,7 +90,7 @@
           const v = document.getElementById("veto");
           if (v) v.onclick = () => { // פסילה: המילה האחרונה יורדת והנקודה שלה מתבטלת, התור ממשיך
             const bad = used.pop(); if (!bad) return;
-            seen.delete(core(bad.w)); c.addSide(bad.side.key, -1); c.SFX.bad();
+            seen.delete(core(bad.w)); c.addSide(bad.side.key, -100); c.SFX.bad();
             v.remove(); const last = document.querySelector(".ppw.last"); if (last) last.remove();
           };
           const ans = await c.collect({
@@ -111,7 +111,7 @@
           if (pid) {
             const w = ans[pid];
             used.push({ w, side: s, pid }); seen.add(core(w));
-            c.addSide(s.key, 1);
+            c.addSide(s.key, 100);
             c.SFX.pong(used.length % 2);
             misses = 0; lastMiss = null;
           } else {
@@ -125,7 +125,7 @@
         const byS = sides.map(x => ({ x, n: used.filter(u => u.side.key === x.key).length }));
         c.tv(c.top("סיבוב " + (rd + 1) + " מתוך " + rounds) + '<div class="ppintro"><div class="ppmiss">אף אחד כבר לא מוצא מילה!</div>' +
           '<div class="muted big">' + used.length + " מילים ב־" + letter + (used.length ? ": " + used.map(u => esc(u.w)).join(" · ") : "") + "</div>" +
-          '<div class="pptable">' + byS.map(o => sideBadge(o.x, false).replace("</b>", "</b><small>+" + o.n + "</small>")).join("") + "</div></div>" +
+          '<div class="pptable">' + byS.map(o => sideBadge(o.x, false).replace("</b>", "</b><small>+" + o.n * 100 + "</small>")).join("") + "</div></div>" +
           '<div class="navrow"><span></span><button class="btn big" id="next">' + (last ? "לתוצאות! 🏆" : "אות חדשה 🏓") + "</button></div>", "ppscreen");
         c.SFX.good();
         c.players.forEach(p => {

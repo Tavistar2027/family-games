@@ -35,8 +35,8 @@
     finalTitle: "הכי מחוברים למשפחה!",
     rules: [
       "בטלוויזיה מופיע נושא, למשל: <b>משהו כתום בחנוכה</b>. כל אחד כותב בסוד מילה אחת.",
-      "<b>🤝 סיבוב ביחד:</b> רוצים לכתוב את מה שכולם כותבים. כל מי שכתב כמוך = נקודה לך.",
-      "<b>🦄 סיבוב לבד:</b> הפוך! רק מי שכתב מילה <b>שאף אחד אחר לא כתב</b> מקבל 2 נקודות.",
+      "<b>🤝 סיבוב ביחד:</b> רוצים לכתוב את מה שכולם כותבים. כל מי שכתב כמוך = <b>100 נקודות</b> לך.",
+      "<b>🦄 סיבוב לבד:</b> הפוך! רק מי שכתב מילה <b>שאף אחד אחר לא כתב</b> מקבל <b>200 נקודות</b>.",
       "מילים דומות (כמו סופגנייה וסופגניה) מאחדים בלחיצה על שתיהן בטלוויזיה."
     ],
     settings: [
@@ -73,7 +73,7 @@
         let sel = null, scored = false;
         const pts = pid => {
           const g = groups.find(x => x.pids.includes(pid)); if (!g) return 0;
-          return solo ? (g.pids.length === 1 ? 2 : 0) : g.pids.length - 1;
+          return solo ? (g.pids.length === 1 ? 200 : 0) : (g.pids.length - 1) * 100;
         };
         const draw = () => {
           groups.sort((a, b) => b.pids.length - a.pids.length);
@@ -103,7 +103,7 @@
         draw(); c.SFX.good();
         c.players.forEach(p => {
           const g = groups.find(x => x.pids.includes(p.pid)), got = pts(p.pid);
-          c.show(p.pid, { v: "wait", k: "tgpt" + r, emoji: got ? "🎉" : g ? "😅" : "⏰", title: got ? "+" + got + (got === 1 ? " נקודה" : " נקודות") : g ? "לא הפעם" : "לא הספקת",
+          c.show(p.pid, { v: "wait", k: "tgpt" + r, emoji: got ? "🎉" : g ? "😅" : "⏰", title: got ? "+" + got + " נקודות" : g ? "לא הפעם" : "לא הספקת",
             sub: g ? (solo ? (g.pids.length === 1 ? "אף אחד לא חשב כמוך!" : g.pids.length - 1 + " חשבו כמוך") : g.pids.length > 1 ? g.pids.length - 1 + " חשבו בדיוק כמוך!" : "אף אחד לא חשב כמוך") : "" });
         });
         await c.next();

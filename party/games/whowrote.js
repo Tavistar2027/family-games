@@ -30,7 +30,7 @@
       "בטלוויזיה מופיעה שאלה אישית, למשל: <b>איזה כוח-על היית רוצה?</b>",
       "כל אחד עונה בטלפון <b>בסוד</b>.",
       "התשובות מופיעות בטלוויזיה אחת אחת, וכל אחד מנחש בטלפון <b>מי כתב אותה</b>.",
-      "אחרי כל ניחוש מגלים מי כתב, ומי צדק מקבל נקודה. בסוף רואים מי הבלש הכי טוב!"
+      "אחרי כל ניחוש מגלים מי כתב, ומי שצדק מקבל <b>100 נקודות</b>. בסוף רואים מי הבלש הכי טוב!"
     ],
     settings: [
       { k: "rounds", label: "כמה שאלות", def: 2, opts: [[1, "שאלה אחת"], [2, "שתיים"], [3, "שלוש"]] },
@@ -64,18 +64,18 @@
             idle: () => ({ v: "wait", emoji: "🤫", title: "זו התשובה שלך!", sub: "פוקר פייס 😐" })
           });
           const okP = Object.keys(g).filter(pid => suspects[g[pid]] && suspects[g[pid]].pid === a);
-          okP.forEach(pid => { c.add(pid, 1); tally[pid] = (tally[pid] || 0) + 1; });
+          okP.forEach(pid => { c.add(pid, 100); tally[pid] = (tally[pid] || 0) + 1; });
           const guessCount = suspects.map((s, k) => Object.values(g).filter(x => x === k).length);
           c.tv(c.top("תשובה " + (i + 1) + " מתוך " + authors.length) + '<div class="wwq">' + esc(q.w) + '</div><div class="wwcard">' + esc(ans[a]) + '</div>' +
             '<div class="wwreveal"><div class="wwauthor"><span class="av">' + esc(c.av(a)) + "</span><span>" + esc(c.name(a)) + "!</span></div>" +
             '<div class="wwguesses">' + suspects.map((s, k) => guessCount[k] ? '<span class="mark ' + (s.pid === a ? "ok" : "") + '">' + esc(s.e) + " " + esc(s.t) + " · " + guessCount[k] + "</span>" : "").join("") + "</div>" +
-            '<div class="marks">' + (okP.length ? "<b>צדקו: </b>" + okP.map(pid => '<span class="mark ok">' + esc(c.av(pid)) + " " + esc(c.name(pid)) + " +1</span>").join("") : '<span class="mark">אף אחד לא ניחש! 🕶️</span>') + "</div></div>" +
+            '<div class="marks">' + (okP.length ? "<b>צדקו: </b>" + okP.map(pid => '<span class="mark ok">' + esc(c.av(pid)) + " " + esc(c.name(pid)) + " +100</span>").join("") : '<span class="mark">אף אחד לא ניחש! 🕶️</span>') + "</div></div>" +
             '<div class="navrow"><span></span><button class="btn big" id="next">' + (i === authors.length - 1 ? "מי הבלש הכי טוב?" : "התשובה הבאה ⏭") + "</button></div>", "tgscreen");
           c.SFX.drum(); setTimeout(() => okP.length ? c.SFX.good() : c.SFX.bad(), 2500);
           c.players.forEach(p => {
             if (p.pid === a) return c.show(p.pid, { v: "wait", k: "wwr" + r + i, emoji: okP.length ? "🙈" : "🕶️", title: okP.length ? okP.length + " גילו שזה את/ה" : "אף אחד לא גילה!" });
             const ok = okP.includes(p.pid);
-            c.show(p.pid, { v: "wait", k: "wwr" + r + i, emoji: ok ? "🎉" : "🤔", title: ok ? "צדקת! +1" : "זה היה…", big: c.av(a) + " " + c.name(a) });
+            c.show(p.pid, { v: "wait", k: "wwr" + r + i, emoji: ok ? "🎉" : "🤔", title: ok ? "צדקת! +100" : "זה היה…", big: c.av(a) + " " + c.name(a) });
           });
           await c.next();
         }

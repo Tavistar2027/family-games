@@ -50,7 +50,7 @@
       "בטלוויזיה מופיעה <b>מילה עברית אמיתית</b> שכמעט אף אחד לא מכיר, למשל: <b>שַׁפְרִיר</b>.",
       "כל אחד <b>ממציא</b> לה פירוש שנשמע אמיתי, וכותב בטלפון.",
       "כל הפירושים מופיעים יחד עם הפירוש האמיתי. כל אחד מצביע: <b>מה באמת הפירוש?</b>",
-      "צדקת? <b>2 נקודות</b>. מישהו האמין לפירוש שלך? <b>נקודה על כל אחד</b> שנפל בפח 😉"
+      "צדקת? <b>200 נקודות</b>. מישהו האמין לפירוש שלך? <b>100 נקודות על כל אחד</b> שנפל בפח 😉"
     ],
     settings: [
       { k: "rounds", label: "כמה מילים", def: 4, opts: [[3, "3"], [4, "4"], [6, "6"]] },
@@ -90,12 +90,12 @@
         // ----- ניקוד -----
         const gain = {};
         const give = (pid, n) => { c.add(pid, n); gain[pid] = (gain[pid] || 0) + n; };
-        knew.forEach(pid => give(pid, 2));
+        knew.forEach(pid => give(pid, 200));
         const fooled = list.map(() => []);
         Object.entries(votes).forEach(([pid, i]) => {
           const o = list[i]; if (!o) return;
           fooled[i].push(pid);
-          if (o.real) give(pid, 2); else o.by.forEach(a => { if (a !== pid) give(a, 1); });
+          if (o.real) give(pid, 200); else o.by.forEach(a => { if (a !== pid) give(a, 100); });
         });
         // חשיפה: קודם הבלופים, בסוף האמת
         const shown = [];
@@ -107,7 +107,7 @@
               (open ? '<small class="dby">' + (o.real ? "✅ הפירוש האמיתי · " + esc(W.s) : "🎭 המציא/ה: " + o.by.map(p => esc(c.av(p)) + " " + esc(c.name(p))).join(", ")) + "</small>" : "") + "</span>" +
               (open ? '<span class="dvotes">' + fooled[i].map(p => '<span title="' + esc(c.name(p)) + '">' + esc(c.av(p)) + "</span>").join("") + "</span>" : "") + "</div>";
           }).join("") + "</div>" +
-          (knew.length && shown.length === list.length ? '<div class="marks"><b>ידעו את הפירוש בעצמם: </b>' + knew.map(p => '<span class="mark ok">' + esc(c.av(p)) + " " + esc(c.name(p)) + " +2</span>").join("") + "</div>" : "") +
+          (knew.length && shown.length === list.length ? '<div class="marks"><b>ידעו את הפירוש בעצמם: </b>' + knew.map(p => '<span class="mark ok">' + esc(c.av(p)) + " " + esc(c.name(p)) + " +200</span>").join("") + "</div>" : "") +
           '<div class="navrow"><span></span><button class="btn big" id="next">' + (shown.length < list.length ? "לחשוף ✨" : "מי מוביל?") + "</button></div>", "tgscreen dscreen");
         c.show("*", { v: "wait", k: "dr" + r, emoji: "👀", title: "חושפים בטלוויזיה…" });
         for (const { o, i } of ordered) {

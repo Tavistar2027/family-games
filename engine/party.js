@@ -76,6 +76,9 @@
       if (isNew) SFX.join();
       push(pid);
       if (S.phase === "lobby") render(); else updateCount();
+    } else if (d.t === "live") {
+      const pid = conn.pid; if (!pid || !S.onLive) return;
+      S.onLive(pid, d);
     } else if (d.t === "in") {
       const pid = conn.pid; if (!pid || !S.inbox) return;
       S.inbox(pid, d);
@@ -225,6 +228,35 @@
       setTimeout(() => { const b = document.getElementById("skip"); if (b) b.onclick = finish; updateCount(); }, 0);
     });
   }
+  // סיבוב חי: טיימר + הודעות "live" מהטלפונים, עד שנגמר הזמן או שקוראים ל-end()
+  function liveRound(o) {
+    const g = S.gen;
+    return new Promise(resolve => {
+      const key = "k" + (++S.k), ms = o.ms, endAt = Date.now() + ms;
+      players().forEach(p => S.views[p.pid] = Object.assign({ k: key + p.pid }, o.view(p.pid), { key, endAt }));
+      pushAll();
+      let done = false;
+      const end = () => { if (done) return; done = true; clearInterval(timerId); S.onLive = null; S.inbox = null; finishNow = null; if (g === S.gen) resolve(); };
+      finishNow = end;
+      S.onLive = (pid, d) => { if (d.key === key && o.onLive) o.onLive(pid, d.val, end); };
+      S.inbox = (pid, d) => { if (d.key === key && o.onLive) o.onLive(pid, d.val, end, true); };
+      let lastSec = Math.ceil(ms / 1000);
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        const left = endAt - Date.now(), sec = Math.max(0, Math.ceil(left / 1000));
+        const el = document.getElementById("secs"), wax = document.getElementById("wax");
+        if (el) el.textContent = sec;
+        if (wax) { wax.style.width = (100 * Math.max(0, left) / ms) + "%"; wax.classList.toggle("hurry", sec <= 10); }
+        if (sec !== lastSec && sec > 0 && sec <= 5) SFX.tock();
+        if (sec === 0 && lastSec > 0) SFX.timeup();
+        lastSec = sec;
+        if (left <= -600) end();
+      }, 100);
+      setTimeout(() => { const b = document.getElementById("skip"); if (b) b.onclick = end; }, 0);
+    });
+  }
+  // עדכון תצוגה של טלפון אחד בלי לצייר אותו מחדש (אותו k)
+  function patchView(pid, patch) { if (!S.views[pid]) return; S.views[pid] = Object.assign({}, S.views[pid], patch); push(pid); }
   const timerRow = (label) => '<div class="timerow"><div class="secs" id="secs"></div><div class="candlebar"><div class="wax" id="wax" style="width:100%"></div></div>' +
     '<div class="answered" id="acount"></div><button class="btn ghost" id="skip">' + (label || "מספיק, ממשיכים ⏭") + "</button></div>";
 
@@ -283,6 +315,7 @@
       get players() { return players(); }, online, sides, sideOf, teamMode: teamMode(), set: S.set, gs: S.set.gs[S.set.game] || {},
       shuffle, norm, pick, sleep: ms => sleep(ms).then(() => guard(g)), esc, SFX, Music, add, addSide, resetGains, sideGain, rankedSides,
       tv, top, timerRow, collect: o => collect(o).then(a => { guard(g); return a; }), next: id => waitNext(id).then(() => guard(g)),
+      round: o => liveRound(o).then(() => guard(g)), patch: patchView,
       show: setView, scoreboard: (t, l) => scoreboard(t, l).then(() => guard(g)), name: pid => S.players[pid] ? S.players[pid].name : "", av: pid => S.players[pid] ? S.players[pid].av : "",
       player: pid => S.players[pid], skip: () => finishNow && finishNow(),
       teamOf: pid => { const sd = sides().find(s => s.key === sideOf(pid)); return sd; },

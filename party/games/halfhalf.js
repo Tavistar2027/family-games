@@ -21,7 +21,7 @@
       "מתחלקים לזוגות בהגרלה. כל אחד מקבל בסוד <b>חצי</b> מיצור: אחד מצייר <b>ראש של פיל</b>, והשני <b>גוף ורגליים של סביבון</b>.",
       "לא רואים מה השני מצייר! כדי שהחלקים יתחברו, מחברים את הצוואר <b>לשתי הנקודות</b> שבקצה הדף.",
       "בטלוויזיה מתגלים היצורים המשולבים 😂",
-      "כולם מצביעים על היצור האהוב עליהם (לא על שלהם). כל קול = נקודה לכל המציירים שלו."
+      "כולם מצביעים על היצור האהוב עליהם (לא על שלהם). כל קול = <b>100 נקודות</b> לכל המציירים שלו."
     ],
     settings: [
       { k: "rounds", label: "כמה סבבים", def: 1, opts: [[1, "סבב אחד"], [2, "שני סבבים"]] },
@@ -77,13 +77,13 @@
           });
           const cnt = groups.map(() => 0);
           Object.values(votes).forEach(i => { if (cnt[i] != null) cnt[i]++; });
-          groups.forEach((g, i) => g.forEach(pid => c.add(pid, cnt[i])));
+          groups.forEach((g, i) => g.forEach(pid => c.add(pid, cnt[i] * 100)));
           const best = Math.max(...cnt);
           c.tv(c.top() + "<h2 class=\"center\">התוצאות!</h2>" +
             '<div class="hhgallery n' + Math.min(groups.length, 6) + '">' + groups.map((g, i) => '<div class="hhcell ' + (cnt[i] === best && best ? "best" : "") + '"><span class="hhnum">' + (cnt[i] === best && best ? "👑" : i + 1) + "</span>" + creature(g) + '<div class="hhname s">' + esc(creatureName(g)) + " · <b>" + cnt[i] + " קולות</b></div></div>").join("") + "</div>" +
             '<div class="navrow"><span></span><button class="btn big" id="next">מי מוביל?</button></div>', "olscreen hhvote");
           c.SFX.reveal(); setTimeout(c.SFX.fanfare, 700);
-          c.players.forEach(p => { const gi = groups.findIndex(g => g.includes(p.pid)); c.show(p.pid, { v: "wait", k: "hhv" + rd, emoji: cnt[gi] === best && best ? "👑" : "🧩", title: cnt[gi] + " קולות ליצור שלכם", sub: "+" + cnt[gi] + " נקודות" }); });
+          c.players.forEach(p => { const gi = groups.findIndex(g => g.includes(p.pid)); c.show(p.pid, { v: "wait", k: "hhv" + rd, emoji: cnt[gi] === best && best ? "👑" : "🧩", title: cnt[gi] + " קולות ליצור שלכם", sub: "+" + cnt[gi] * 100 + " נקודות" }); });
           await c.next();
         }
         await c.scoreboard(null, rd === (c.gs.rounds || 1) - 1);
