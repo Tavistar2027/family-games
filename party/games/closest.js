@@ -62,76 +62,154 @@
     { w: "כמה מיתרים יש לגיטרה רגילה?", n: 6, u: "מיתרים", ad: 1 },
     { w: "כמה מטרים אורכה של בריכה אולימפית?", n: 50, u: "מטר", ad: 1 },
     { w: "כמה דקות נמשך משחק כדורגל, בלי תוספת זמן?", n: 90, u: "דקות", ad: 1 },
-    { w: "כמה רגליים יש לעכביש?", n: 8, u: "רגליים", kids: 1 }
+    { w: "כמה רגליים יש לעכביש?", n: 8, u: "רגליים", kids: 1 },
+    // ---------- שאלות נוספות לפי נושאים (c = נושא) ----------
+    { c: "סרטים", w: "באיזו שנה יצא הסרט המצויר \"מלך האריות\"?", n: 1994 },
+    { c: "סרטים", w: "באיזו שנה יצא \"שלגייה ושבעת הגמדים\" של דיסני?", n: 1937, f: "סרט האנימציה הארוך הראשון של דיסני" },
+    { c: "סרטים", w: "באיזו שנה יצא \"צעצוע של סיפור\" הראשון?", n: 1995, f: "סרט האנימציה הראשון שנעשה כולו במחשב" },
+    { c: "סרטים", w: "באיזו שנה יצא הסרט \"טיטאניק\" של ג'יימס קמרון?", n: 1997 },
+    { c: "סרטים", w: "כמה סרטים יש בסדרת \"הארי פוטר\"?", n: 8, u: "סרטים", f: "7 ספרים, והאחרון חולק לשני סרטים" },
+    { c: "סרטים", w: "כמה ספרים יש בסדרת \"הארי פוטר\"?", n: 7, u: "ספרים" },
+    { c: "סרטים", w: "באיזו שנה יצא \"לשבור את הקרח\" (פרוזן)?", n: 2013 },
+    { c: "סרטים", w: "כמה כלבים יש בשם של סרט הדלמטים של דיסני?", n: 101, u: "כלבים" },
+    { c: "סרטים", w: "באיזו שנה יצא הסרט הראשון של \"מלחמת הכוכבים\"?", n: 1977 },
+    { c: "סרטים", w: "באיזו שנה יצא הסרט \"גבעת חלפון אינה עונה\"?", n: 1976 },
+    { c: "סרטים", w: "באיזו שנה יצא הסרט \"אסקימו לימון\"?", n: 1978 },
+    { c: "מוזיקה", w: "באיזו שנה זכתה ישראל לראשונה באירוויזיון, עם \"אבניבי\"?", n: 1978, f: "יזהר כהן ולהקת אלפא ביתא" },
+    { c: "מוזיקה", w: "באיזו שנה זכו גלי עטרי וחלב ודבש באירוויזיון עם \"הללויה\"?", n: 1979 },
+    { c: "מוזיקה", w: "באיזו שנה זכתה דנה אינטרנשיונל באירוויזיון?", n: 1998, f: "עם השיר \"דיווה\"" },
+    { c: "מוזיקה", w: "באיזו שנה זכתה נטע ברזילי באירוויזיון עם \"Toy\"?", n: 2018 },
+    { c: "מוזיקה", w: "כמה פעמים זכתה ישראל באירוויזיון עד שנת 2025?", n: 4, u: "פעמים", f: "1978, 1979, 1998 ו־2018" },
+    { c: "מוזיקה", w: "באיזו שנה כתבה נעמי שמר את \"ירושלים של זהב\"?", n: 1967 },
+    { c: "מוזיקה", w: "כמה מיתרים יש לכינור?", n: 4, u: "מיתרים" },
+    { c: "מוזיקה", w: "כמה תווים שונים יש בסולם דו־רה־מי (בלי לחזור על דו)?", n: 7, u: "תווים" },
+    { c: "טבע ומדע", w: "כמה רגליים יש לחרק?", n: 6, u: "רגליים", kids: 1 },
+    { c: "טבע ומדע", w: "כמה זרועות יש לתמנון?", n: 8, u: "זרועות" },
+    { c: "טבע ומדע", w: "כמה כנפיים יש לדבורה?", n: 4, u: "כנפיים", f: "שני זוגות כנפיים" },
+    { c: "טבע ומדע", w: "כמה חודשים נמשך הריון של פילה, בערך?", n: 22, u: "חודשים", f: "ההריון הארוך ביותר אצל יונקים" },
+    { c: "טבע ומדע", w: "כמה אחוזים משטח כדור הארץ מכוסים במים, בערך?", n: 71, u: "אחוז" },
+    { c: "טבע ומדע", w: "כמה יבשות יש בעולם?", n: 7, u: "יבשות" },
+    { c: "טבע ומדע", w: "כמה דקות לוקח לאור השמש להגיע לכדור הארץ, בערך?", n: 8, u: "דקות" },
+    { c: "טבע ומדע", w: "כמה ימים עוברים מירח מלא אחד לירח המלא הבא, בערך?", n: 29.5, u: "ימים", f: "לכן חודש עברי הוא בן 29 או 30 ימים" },
+    { c: "טבע ומדע", w: "כמה צבעים יש בקשת בענן?", n: 7, u: "צבעים", kids: 1 },
+    { c: "גוף האדם", w: "כמה שיני חלב יש לילד?", n: 20, u: "שיניים" },
+    { c: "גוף האדם", w: "כמה ליטר דם יש בגוף של אדם מבוגר, בערך?", n: 5, u: "ליטר" },
+    { c: "גוף האדם", w: "כמה צלעות יש לאדם?", n: 24, u: "צלעות", f: "12 זוגות" },
+    { c: "גוף האדם", w: "כמה חדרים יש בלב של אדם?", n: 4, u: "חדרים", f: "שתי עליות ושני חדרים" },
+    { c: "גוף האדם", w: "כמה פעמים בדקה פועם הלב של מבוגר במנוחה, בערך?", n: 70, u: "פעימות" },
+    { c: "גוף האדם", w: "כמה אחוזים מגוף האדם הם מים, בערך?", n: 60, u: "אחוז" },
+    { c: "גוף האדם", w: "מה חום הגוף הרגיל של אדם בריא, במעלות צלזיוס?", n: 37, u: "מעלות" },
+    { c: "יהדות ותנ\"ך", w: "כמה ימים חג הסוכות לפי התורה?", n: 7, u: "ימים", f: "ואחריו שמיני עצרת" },
+    { c: "יהדות ותנ\"ך", w: "כמה פעמים בשנה עלו לרגל לבית המקדש?", n: 3, u: "פעמים", f: "פסח, שבועות וסוכות" },
+    { c: "יהדות ותנ\"ך", w: "כמה שנים מלך דוד המלך?", n: 40, u: "שנים", f: "שבע בחברון ושלושים ושלוש בירושלים (מלכים א ב, יא)" },
+    { c: "יהדות ותנ\"ך", w: "בן כמה היה יוסף כשעמד לפני פרעה?", n: 30, u: "שנים", f: "בראשית מא, מו" },
+    { c: "יהדות ותנ\"ך", w: "בן כמה היה נח כשהתחיל המבול?", n: 600, u: "שנים", f: "בראשית ז, ו" },
+    { c: "יהדות ותנ\"ך", w: "כמה ימים ירד הגשם במבול?", n: 40, u: "ימים", f: "\"ארבעים יום וארבעים לילה\"" },
+    { c: "יהדות ותנ\"ך", w: "כמה מרגלים שלח משה לתור את הארץ?", n: 12, u: "מרגלים", f: "אחד מכל שבט" },
+    { c: "יהדות ותנ\"ך", w: "כמה שנים בנה שלמה את בית המקדש?", n: 7, u: "שנים", f: "מלכים א ו, לח" },
+    { c: "יהדות ותנ\"ך", w: "כמה פרקים יש בספר בראשית?", n: 50, u: "פרקים" },
+    { c: "יהדות ותנ\"ך", w: "כמה שעות נוהגים רוב היהודים לחכות בין בשר לחלב?", n: 6, u: "שעות", f: "יש קהילות שנוהגות אחרת, למשל 3 שעות או שעה אחת" },
+    { c: "יהדות ותנ\"ך", w: "כמה ימי חול המועד יש בפסח בארץ ישראל?", n: 5, u: "ימים" },
+    { c: "יהדות ותנ\"ך", w: "כמה פסוקים יש בפרשה הראשונה של קריאת שמע (\"שמע ישראל… ואהבת\")?", n: 6, u: "פסוקים", f: "דברים ו, ד–ט", ad: 1 },
+    { c: "יהדות ותנ\"ך", w: "כמה נשים היו ליעקב אבינו?", n: 4, u: "נשים", f: "לאה, רחל, בלהה וזלפה" },
+    { c: "היסטוריה", w: "באיזו שנה הסתיימה מלחמת העולם השנייה?", n: 1945 },
+    { c: "היסטוריה", w: "באיזו שנה התחילה מלחמת העולם הראשונה?", n: 1914 },
+    { c: "היסטוריה", w: "באיזו שנה נפלה חומת ברלין?", n: 1989 },
+    { c: "היסטוריה", w: "באיזו שנה הגיע קולומבוס לאמריקה?", n: 1492 },
+    { c: "היסטוריה", w: "באיזו שנה טבעה הטיטאניק?", n: 1912 },
+    { c: "היסטוריה", w: "באיזו שנה התכנס הקונגרס הציוני הראשון בבזל?", n: 1897, f: "בהנהגת בנימין זאב הרצל" },
+    { c: "היסטוריה", w: "באיזו שנה פורסמה הצהרת בלפור?", n: 1917 },
+    { c: "היסטוריה", w: "באיזו שנה לספירה חרב בית המקדש השני?", n: 70 },
+    { c: "היסטוריה", w: "באיזו שנה טסו האחים רייט במטוס בפעם הראשונה?", n: 1903 },
+    { c: "היסטוריה", w: "באיזו שנה קיבל גרהם בל פטנט על הטלפון?", n: 1876 },
+    { c: "מדינת ישראל", w: "באיזו שנה הייתה מלחמת ששת הימים?", n: 1967 },
+    { c: "מדינת ישראל", w: "באיזו שנה הייתה מלחמת יום הכיפורים?", n: 1973 },
+    { c: "מדינת ישראל", w: "כמה חברי כנסת יש?", n: 120, u: "חברי כנסת", f: "כמו מספר חברי הכנסת הגדולה בימי בית שני" },
+    { c: "מדינת ישראל", w: "כמה פסים כחולים יש בדגל ישראל?", n: 2, u: "פסים", kids: 1 },
+    { c: "מדינת ישראל", w: "באיזו שנה נוסדה תל אביב?", n: 1909 },
+    { c: "מדינת ישראל", w: "באיזו שנה היה מבצע אנטבה?", n: 1976 },
+    { c: "מדינת ישראל", w: "באיזו שנה נחתם הסכם השלום עם מצרים?", n: 1979 },
+    { c: "מדינת ישראל", w: "באיזו שנה נחתם הסכם השלום עם ירדן?", n: 1994 },
+    { c: "מדינת ישראל", w: "באיזו שנה נפתחה האוניברסיטה העברית בירושלים?", n: 1925 },
+    { c: "מדינת ישראל", w: "באיזו שנה זכתה ישראל במדליית הזהב האולימפית הראשונה שלה?", n: 2004, f: "גל פרידמן, בגלישת רוח באתונה" },
+    { c: "ספורט ועוד", w: "כמה שחקנים מכל קבוצה יש על מגרש כדורסל?", n: 5, u: "שחקנים" },
+    { c: "ספורט ועוד", w: "כמה שחקנים מכל קבוצה יש על מגרש כדורגל?", n: 11, u: "שחקנים" },
+    { c: "ספורט ועוד", w: "כמה טבעות יש בסמל האולימפי?", n: 5, u: "טבעות" },
+    { c: "ספורט ועוד", w: "כל כמה שנים מתקיימת אולימפיאדת הקיץ?", n: 4, u: "שנים" },
+    { c: "ספורט ועוד", w: "כמה אפסים יש במיליון?", n: 6, u: "אפסים", kids: 1 }
   ];
 
+  // נושא לשאלות הישנות שאין להן c
+  const guessCat = q => q.c || (q.h ? "חגים" : /תורה|תנ"ך|תהילים|פרשות|מצוות|פסוקים|משנה|מתושלח|אברהם|משה|יעקב|יריחו|גדעון|שמונה עשרה|נח|אלף־בית|עברית/.test(q.w) ? "יהדות ותנ\"ך"
+    : /עצמות|שיניים/.test(q.w) ? "גוף האדם" : /תמנון|עכביש|כוכבי לכת|אוורסט|ירח|האור|כדור הארץ|הקול|מגדל/.test(q.w) ? "טבע ומדע" : /ישראל/.test(q.w) ? "מדינת ישראל" : "ידע כללי");
+  QS.forEach(q => q.c = guessCat(q));
+  const TOPICS = { all: null, screen: ["סרטים", "מוזיקה"], nature: ["טבע ומדע", "גוף האדם"], jewish: ["יהדות ותנ\"ך", "חגים"], history: ["היסטוריה", "מדינת ישראל"] };
+
+  // 3 תשובות שגויות שנראות הגיוניות
+  function distractors(n) {
+    const out = new Set(), isYear = Number.isInteger(n) && n >= 1400 && n <= 2100;
+    const nice = x => { if (Math.abs(x) < 20) return Math.round(x * (n % 1 ? 2 : 1)) / (n % 1 ? 2 : 1); const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.abs(x))) - 1)); return Math.round(x / p) * p; };
+    let tries = 0;
+    while (out.size < 3 && tries++ < 200) {
+      let x;
+      if (isYear) x = n + (Math.random() < .5 ? -1 : 1) * (2 + Math.floor(Math.random() * 18));
+      else if (n <= 12 && Number.isInteger(n)) x = n + (Math.random() < .5 ? -1 : 1) * (1 + Math.floor(Math.random() * 4));
+      else x = nice(n * [0.5, 0.6, 0.75, 1.25, 1.5, 2][Math.floor(Math.random() * 6)]);
+      if (x > 0 && x !== n && !out.has(x)) out.add(x);
+    }
+    return [...out];
+  }
+
   PARTY.register({
-    id: "closest", icon: "🎯", title: "הכי קרוב", short: "לא צריך לדעת, רק לנחש טוב", min: 1,
-    finalTitle: "הכי קרובים למטרה!",
+    id: "closest", icon: "🎯", title: "הכי קרוב", short: "שאלות מספרים, 4 תשובות לבחירה", min: 1,
+    finalTitle: "אלופי המספרים!",
     rules: [
-      "בטלוויזיה מופיעה שאלה שהתשובה עליה היא <b>מספר</b>, למשל: כמה נרות מדליקים בכל חנוכה?",
-      "כל אחד כותב בטלפון את הניחוש שלו. <b>לא צריך לדעת, רק לנחש!</b>",
-      "על המסך רואים את כל הניחושים על קו, ואז נוחתת התשובה האמיתית.",
-      "הכי קרוב: <b>300 נקודות</b>, שני: 200, שלישי: 100. פגיעה בול? <b>עוד 200 בונוס!</b>"
+      "בטלוויזיה מופיעה שאלה שהתשובה עליה היא <b>מספר</b>, מהמון נושאים: סרטים, שירים, טבע, גוף האדם, יהדות ותנ\"ך, היסטוריה, מדינת ישראל ועוד.",
+      "בטלפון מופיעות <b>4 תשובות</b>. בוחרים אחת.",
+      "רק מי שבחר נכון מקבל נקודות: <b>ככל שעונים מהר יותר, יותר נקודות</b> (עד 1,000).",
+      "אחרי כל שאלה מופיע \"ידעתם?\" קצר."
     ],
     settings: [
-      { k: "rounds", label: "כמה שאלות", def: 8, opts: [[5, "5"], [8, "8"], [12, "12"]] },
-      { k: "time", label: "זמן לנחש", def: 25, opts: [[15, "15 שניות"], [25, "25 שניות"], [40, "40 שניות"]] }
+      { k: "rounds", label: "כמה שאלות", def: 10, opts: [[6, "6"], [10, "10"], [15, "15"]] },
+      { k: "topic", label: "נושא", def: "all", opts: [["all", "הכל"], ["screen", "🎬 סרטים ושירים"], ["nature", "🌿 טבע וגוף"], ["jewish", "📜 יהדות ותנ\"ך"], ["history", "🏛️ היסטוריה וישראל"]] },
+      { k: "time", label: "זמן לענות", def: 20, opts: [[15, "15 שניות"], [20, "20 שניות"], [30, "30 שניות"]] }
     ],
     async run(c) {
       const { esc } = c;
-      const qs = c.pick(QS, c.gs.rounds || 8, "closest", { share: 0.4 });
-      const fmt = n => Number(n).toLocaleString("he-IL", { maximumFractionDigits: 2 });
+      const topic = TOPICS[c.gs.topic || "all"];
+      const qs = c.pick(QS, c.gs.rounds || 10, "closest", { share: 0.3, filter: q => !topic || topic.includes(q.c) });
+      const fmt = n => Number(n).toLocaleString("he-IL", { maximumFractionDigits: 2, useGrouping: !(Number.isInteger(n) && n >= 1000 && n <= 2100) });
       for (let r = 0; r < qs.length; r++) {
         const q = qs[r];
-        c.tv(c.top("שאלה " + (r + 1) + " מתוך " + qs.length) + '<div class="tgprompt"><div class="tgmode" style="--mc:#3b7be0">🎯 מנחשים מספר</div><div class="tgword q">' + esc(q.w) + "</div></div>" +
-          '<div class="tgwho" id="tgwho">' + c.players.map(p => '<span class="pchip" data-p="' + esc(p.pid) + '"><span class="av">' + esc(p.av) + '</span><span class="nm">' + esc(p.name) + "</span></span>").join("") + "</div>" + c.timerRow(), "tgscreen");
+        const opts = c.shuffle([q.n, ...distractors(q.n)]).sort((a, b) => a - b);
+        const right = opts.indexOf(q.n);
+        const label = x => fmt(x) + (q.u ? " " + q.u : "");
+        const ms = (c.gs.time || 20) * 1000;
+        const tiles = (picks, show) => '<div class="answers">' + opts.map((o, i) => {
+          const who = picks ? Object.keys(picks).filter(pid => picks[pid].i === i) : [];
+          return '<div class="ans ' + (show ? (i === right ? "win" : "dim") : "") + '"><span class="txt">' + esc(label(o)) + "</span>" +
+            (show && who.length ? '<span class="votes">' + who.map(pid => esc(c.av(pid))).join("") + "</span>" : "") + "</div>";
+        }).join("") + "</div>";
+        const qcard = '<div class="qcard"><div class="qtext"><div class="qmeta">' + esc(q.c) + "</div>" + esc(q.w) + "</div></div>";
+        c.tv(c.top("שאלה " + (r + 1) + " מתוך " + qs.length) + qcard + c.timerRow() + tiles(null, false), "clscreen qscreen");
         c.SFX.open();
+        const t0 = Date.now();
         const g = await c.collect({
-          ms: (c.gs.time || 25) * 1000,
-          view: () => ({ v: "number", badge: "🎯 הניחוש שלך", prompt: q.w, unit: q.u || "" }),
-          check: (pid, v) => { const n = Number(v); return isFinite(n) ? { val: n } : { err: "צריך מספר" }; },
-          onIn: pid => { c.SFX.answerIn(); const el = document.querySelector('#tgwho [data-p="' + pid + '"]'); if (el) el.classList.add("done"); }
+          ms,
+          view: () => ({ v: "choice", badge: "🎯 " + q.c, prompt: q.w, opts: opts.map(label) }),
+          check: (pid, i) => ({ val: { i: Number(i), ms: Date.now() - t0 } })
         });
-        // ----- ניקוד לפי מרחק -----
-        const ent = Object.entries(g).map(([pid, n]) => ({ pid, n, d: Math.abs(n - q.n) })).sort((a, b) => a.d - b.d);
-        const dists = [...new Set(ent.map(e => e.d))];
         const got = {};
-        ent.forEach(e => { const rank = dists.indexOf(e.d); const p = ((rank < 3 ? 3 - rank : 0) + (e.d === 0 ? 2 : 0)) * 100; if (p) { c.add(e.pid, p); got[e.pid] = p; } });
-        // ----- קו המספרים (לפני החשיפה בלי התשובה, כדי לא לרמוז) -----
-        let pos, useLog;
-        const pinsHtml = showAns => {
-          const vals = ent.map(e => e.n).concat(showAns ? [q.n] : []);
-          if (!vals.length) vals.push(q.n);
-          const lo = Math.min(...vals), hi = Math.max(...vals);
-          useLog = lo > 0 && hi / lo > 40;
-          const f = x => useLog ? Math.log10(x) : x;
-          let a = f(lo), b = f(hi); if (a === b) { a -= 1; b += 1; }
-          const pad = (b - a) * 0.06; a -= pad; b += pad;
-          pos = x => (100 * (f(x) - a) / (b - a)).toFixed(2);
-          const lanes = [];
-          return ent.slice().sort((x, y) => x.n - y.n).map(e => {
-            const p = Number(pos(e.n)); let lane = 0; while (lanes[lane] != null && p - lanes[lane] < 6) lane++; lanes[lane] = p;
-            return '<div class="cpin ' + (showAns && got[e.pid] ? "win" : "") + '" style="left:' + p + "%;--lane:" + lane + '"><span class="av">' + esc(c.av(e.pid)) + "</span><b>" + fmt(e.n) + "</b><small>" + esc(c.name(e.pid)) + "</small></div>";
-          }).join("");
-        };
-        const drawLine = showAns => c.tv(c.top("שאלה " + (r + 1) + " מתוך " + qs.length) + '<div class="tgprompt small"><div class="tgword q">' + esc(q.w) + "</div></div>" +
-          '<div class="cline"><div class="axis"></div>' + pinsHtml(showAns) + (showAns ? '<div class="cans" style="left:' + pos(q.n) + '%"><b>' + fmt(q.n) + "</b>" + (q.u ? "<small>" + esc(q.u) + "</small>" : "") + "</div>" : "") + "</div>" +
-          (showAns ? '<div class="footer"><div class="info">' + (q.f ? '<div class="fact">' + ART.bulb + "<span>" + esc(q.f) + "</span></div>" : "") +
-            '<div class="marks">' + (ent.length ? ent.filter(e => got[e.pid]).map(e => '<span class="mark ok">' + esc(c.av(e.pid)) + " " + esc(c.name(e.pid)) + " +" + got[e.pid] + (e.d === 0 ? " 🎯 בול!" : "") + "</span>").join("") : '<span class="mark">אף אחד לא ניחש 😴</span>') + "</div></div>" +
-            '<button class="btn big" id="next">' + (r % 3 === 2 || r === qs.length - 1 ? "מי מוביל?" : "לשאלה הבאה ⏭") + "</button></div>"
-            : '<div class="navrow"><span class="muted big">' + (useLog ? "הקו מכווץ כי הניחושים רחוקים מאוד זה מזה" : "") + '</span><button class="btn big" id="next">🥁 התשובה היא…</button></div>'), "tgscreen clscreen");
-        drawLine(false);
-        c.show("*", { v: "wait", k: "clw" + r, emoji: "🥁", title: "מה התשובה?", sub: "מסתכלים על הטלוויזיה 📺" });
-        await c.next();
-        c.SFX.drum();
-        await c.sleep(2300);
-        drawLine(true);
-        c.SFX.reveal(); if (ent.some(e => e.d === 0)) setTimeout(() => { c.SFX.fanfare(); FG.confetti(3000); }, 600); else if (ent.length) setTimeout(c.SFX.good, 600);
+        Object.entries(g).forEach(([pid, a]) => { if (a.i === right) { got[pid] = Math.round((500 + 500 * Math.max(0, 1 - a.ms / ms)) / 10) * 10; c.add(pid, got[pid]); } });
+        const okP = Object.keys(got).sort((a, b) => got[b] - got[a]);
+        c.tv(c.top("שאלה " + (r + 1) + " מתוך " + qs.length) + qcard + tiles(g, true) +
+          '<div class="footer"><div class="info">' + (q.f ? '<div class="fact">' + ART.bulb + "<span>" + esc(q.f) + "</span></div>" : "") +
+          '<div class="marks">' + (okP.length ? okP.map(pid => '<span class="mark ok">' + esc(c.av(pid)) + " " + esc(c.name(pid)) + " +" + got[pid] + "</span>").join("") : '<span class="mark">אף אחד לא צדק הפעם 😅</span>') + "</div></div>" +
+          '<button class="btn big" id="next">' + (r % 3 === 2 || r === qs.length - 1 ? "מי מוביל?" : "לשאלה הבאה ⏭") + "</button></div>", "clscreen rvscreen");
+        c.SFX.reveal(); if (okP.length) setTimeout(c.SFX.good, 700);
         c.players.forEach(p => {
-          const e = ent.find(x => x.pid === p.pid);
-          c.show(p.pid, { v: "wait", k: "clr" + r, emoji: !e ? "⏰" : e.d === 0 ? "🎯" : got[p.pid] ? "🎉" : "😅", title: "התשובה: " + fmt(q.n) + (q.u ? " " + q.u : ""),
-            big: got[p.pid] ? "+" + got[p.pid] : "", sub: e ? "ניחשת " + fmt(e.n) + (e.d === 0 ? " · בול!" : " · פספסת ב־" + fmt(e.d)) : "" });
+          const a = g[p.pid];
+          c.show(p.pid, { v: "wait", k: "clr" + r, emoji: got[p.pid] ? "🎉" : a ? "😅" : "⏰", title: got[p.pid] ? "נכון! +" + got[p.pid] : a ? "לא הפעם" : "לא הספקת", big: label(q.n), sub: q.f || "" });
         });
         await c.next();
         if (r % 3 === 2 || r === qs.length - 1) await c.scoreboard(null, r === qs.length - 1);

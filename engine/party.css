@@ -279,3 +279,4 @@ html.phone .homebtn{display:none}
 .olgot{color:var(--good);font-weight:600}
 .olfeed{display:flex;gap:.2rem;direction:rtl;font-size:1.9rem;font-family:var(--display)}
 .gw{font-size:1.35rem;font-family:var(--display)}
+.clscreen .answers{flex:1;min-height:0}.clscreen .ans{font-family:var(--display)}
