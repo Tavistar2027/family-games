@@ -1,6 +1,7 @@
 // ערב משחקים: מה שרואים בטלפון. הטלוויזיה שולחת "תצוגה" (v) והטלפון מצייר אותה.
 (function () {
   const { esc, SFX } = FG;
+  const drafts = {};
   let lastSig = "", tmr = null, endAt = 0, cur = null, sendFn = null, autoSend = null;
 
   function head(s) {
@@ -63,7 +64,9 @@
       render.app.innerHTML = wrap(s, prompt(s) + '<form class="pform" id="pf"><textarea id="pin" rows="' + (s.rows || 1) + '" maxlength="' + (s.max || 30) + '" placeholder="' + esc(s.ph || "כותבים כאן…") + '" autocomplete="off" enterkeyhint="send"></textarea>' +
         '<div class="err" id="perr">' + esc(s.err || "") + '</div><button class="btn big" id="psend">' + esc(s.btn || "שליחה") + "</button></form>");
       const inp = document.getElementById("pin");
-      setTimeout(() => inp.focus(), 50);
+      if (drafts[s.k]) inp.value = drafts[s.k];
+      inp.addEventListener("input", () => { drafts[s.k] = inp.value; });
+      setTimeout(() => { if (document.activeElement !== inp) inp.focus(); }, 50);
       const go = () => { const v = inp.value.trim(); if (!v) { document.getElementById("perr").textContent = "צריך לכתוב משהו 🙂"; return; } SFX.tap(); send(v); if (!s.waitOk) lock(); else { inp.disabled = true; document.getElementById("psend").disabled = true; } };
       inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); go(); } });
       document.getElementById("pf").onsubmit = e => { e.preventDefault(); go(); };

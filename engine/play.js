@@ -44,24 +44,33 @@
       peer.on("disconnected", () => setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 1500));
       peer.on("error", e => {
         if (e.type === "peer-unavailable" && !state) { joined = false; err = "לא מצאנו משחק עם הקוד " + me.code + ". בדקו את הקוד בטלוויזיה."; renderJoin(); }
-        else retry();
+        else if (!(conn && conn.open)) retry();
       });
     } else if (peer.open) openConn();
   }
   function openConn() {
     if (!joined) return;
-    if (conn) { try { conn.close(); } catch (e) {} }
-    conn = peer.connect(FG.PREFIX + me.code, { reliable: true });
-    conn.on("open", () => { conn.send({ t: "hello", pid, name: me.name, av: me.av }); });
-    conn.on("data", d => { state = d; render(); });
-    conn.on("close", retry);
-    conn.on("error", retry);
+    if (conn && conn.open) return; // יש חיבור שעובד: לא מחליפים אותו
+    if (conn) { const old = conn; conn = null; try { old.close(); } catch (e) {} }
+    const c = peer.connect(FG.PREFIX + me.code, { reliable: true });
+    conn = c;
+    c.on("open", () => { if (c !== conn) return; reconnecting(false); c.send({ t: "hello", pid, name: me.name, av: me.av }); });
+    c.on("data", d => { if (c !== conn) return; reconnecting(false); state = d; render(); });
+    // רק החיבור הנוכחי יכול להפעיל חיבור מחדש (חיבור ישן שנסגר לא נחשב)
+    c.on("close", () => { if (c === conn) retry(); });
+    c.on("error", () => { if (c === conn) retry(); });
   }
   function retry() {
     if (!joined) return;
+    if (conn && conn.open) return;
     clearTimeout(retryT);
-    if (state) renderWait("מתחברים מחדש…", "רגע אחד");
+    if (state) reconnecting(true); // לא מוחקים את המסך: רק פס קטן למעלה
     retryT = setTimeout(connect, 2000);
+  }
+  function reconnecting(on) {
+    let b = document.getElementById("reconn");
+    if (on && !b) { b = document.createElement("div"); b.id = "reconn"; b.className = "reconn"; b.textContent = "מתחברים מחדש…"; document.body.appendChild(b); }
+    if (!on && b) b.remove();
   }
 
   let qTimer = null, qEnd = 0, lastQn = -1;
