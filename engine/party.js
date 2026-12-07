@@ -6,8 +6,8 @@
   document.documentElement.classList.add("tv");
 
   const HOLIDAYS = [
-    ["hanukkah", "חנוכה", "🕎"], ["purim", "פורים", "🎭"], ["pesach", "פסח", "🍷"],
-    ["tishrei", "ראש השנה וסוכות", "🍎"], ["shavuot", "שבועות", "🌾"], ["none", "בלי חג", "🎲"]
+    ["none", "כללי, בלי חג", "🎲"], ["hanukkah", "חנוכה", "🕎"], ["purim", "פורים", "🎭"], ["pesach", "פסח", "🍷"],
+    ["tishrei", "ראש השנה וסוכות", "🍎"], ["shavuot", "שבועות", "🌾"]
   ];
   const TEAMS = [
     { n: "הכחולים", c: "#4f8ef7", e: "💙" }, { n: "הכתומים", c: "#f39a3b", e: "🧡" },
