@@ -250,3 +250,11 @@ html.phone .homebtn{display:none}
   .hhc{width:min(70vw,40vh)}
 }
 .inlobby .homebtn,.inlobby .ccode{display:none}
+.quizrow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:auto}
+.qlink{background:rgba(255,255,255,.08);border-radius:999px;padding:.3rem .9rem;font-size:1.1rem;color:var(--cream);text-decoration:none}
+.qlink:hover{background:rgba(255,255,255,.16)}
+@media (max-width:600px){
+  .hub{padding-top:4.5rem}
+  .hubhead{flex-direction:column;align-items:stretch;gap:.8rem}
+  .hublinks a{display:block;background:var(--gold);color:#3a2400;border-radius:999px;padding:.7rem 1rem;font-size:1.25rem;text-align:center;font-weight:600}
+}

@@ -8,77 +8,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&family=Secular+One&display=swap">
 <link rel="stylesheet" href="engine/style.css">
-<style>
-  html,body{height:auto;min-height:100%}
-  body{overflow:auto;background-attachment:fixed}
-  .home{max-width:68rem;margin:0 auto;padding:2.5rem 1.2rem 4rem;display:flex;flex-direction:column;gap:2.2rem}
-  .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.8rem}
-  .hero .art{width:11rem}
-  .hero h1{font-size:clamp(2.6rem,7vw,4.4rem);color:var(--gold)}
-  .hero p{margin:0;color:var(--soft);font-size:1.15rem;max-width:36rem;line-height:1.5}
-  .cta{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center;margin-top:.6rem}
-  @media (max-width:500px){.cta .btn.big{font-size:1.7rem}}
-  .cta a{text-decoration:none}
-  .btn.ghost{font-size:1.25rem}
-  h2.sec{font-size:2rem;color:var(--cream);display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;margin-bottom:1rem}
-  h2.sec span{font-family:var(--body);font-size:1rem;color:var(--soft)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:1rem}
-  .g{position:relative;display:flex;flex-direction:column;gap:.45rem;text-decoration:none;color:var(--cardink);background:var(--card);border-radius:1.4rem;padding:1.2rem 1.3rem 1.3rem;box-shadow:0 .5rem 1.4rem rgba(0,0,0,.25);transition:transform .15s}
-  .g:hover{transform:translateY(-4px) rotate(-.4deg)}
-  .g .i{font-style:normal;font-size:3rem;line-height:1;width:4.4rem;height:4.4rem;display:grid;place-items:center;border-radius:1.2rem;background:var(--tint)}
-  .g b{font-family:var(--display);font-weight:400;font-size:1.6rem;color:#c2410c}
-  .g span{color:#5d5470;line-height:1.4;font-size:1rem}
-  .g .tag{position:absolute;top:1rem;inset-inline-end:1rem;font-size:.8rem;background:#efe6d2;border-radius:999px;padding:.15rem .6rem;color:#6b6280}
-  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
-  .step{background:rgba(255,255,255,.06);border-radius:1.2rem;padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:flex-start;line-height:1.45}
-  .step .n{font-family:var(--display);font-size:1.5rem;background:var(--gold);color:#3a2400;border-radius:50%;width:2.4rem;height:2.4rem;display:grid;place-items:center;flex:none}
-  .foot{text-align:center;color:var(--soft);font-size:.95rem}
-</style>
+<link rel="stylesheet" href="engine/party.css">
 </head>
 <body>
-<div class="home">
-  <header class="hero">
-    <div class="art" id="hero"></div>
-    <h1>משחקי המשפחה</h1>
-    <p>משחקי מסיבה לחגים: המשחק מופיע בטלוויזיה (או במחשב), וכל אחד משחק מהטלפון שלו. אפשר בקבוצות, ואפשר כל אחד לעצמו.</p>
-    <div class="cta">
-      <a class="btn big" href="party/">🎉 פותחים ערב משחקים</a>
-      <a class="btn ghost" href="play/">📱 מצטרפים מהטלפון</a>
-    </div>
-  </header>
-
-  <section>
-    <h2 class="sec">ערב משחקים <span>קוד אחד לכל הערב, עוברים בין המשחקים בלי להתחבר מחדש</span></h2>
-    <div class="grid">
-      <a class="g" href="party/?g=pingpong" style="--tint:#ffe6c7"><i class="i">🏓</i><b>פינג פונג מילים</b><span>אות וקטגוריה, והכדור עובר בין הקבוצות. בכל חבטה הזמן מתקצר!</span></a>
-      <a class="g" href="party/?g=together" style="--tint:#d8f5e9"><i class="i">🤝</i><b>חושבים ביחד</b><span>כותבים מה שכולם יכתבו… ובסיבובי "לבד", בדיוק ההפך.</span></a>
-      <a class="g" href="party/?g=oneline" style="--tint:#e3ecff"><i class="i">✏️</i><b>קו אחד</b><span>מציירים מילה סודית בלי להרים את האצבע. כולם מנחשים.</span></a>
-      <a class="g" href="party/?g=halfhalf" style="--tint:#ffe0ea"><i class="i">🧩</i><b>חצי-חצי</b><span>כל אחד מצייר חצי יצור בלי לראות את החצי השני. צחוק מובטח.</span></a>
-      <a class="g" href="party/?g=whowrote" style="--tint:#fff1c9"><i class="i">🕵️</i><b>מי כתב את זה?</b><span>עונים בסוד על שאלה אישית ומנחשים מי כתב כל תשובה.</span></a>
-      <a class="g" href="party/?g=dictionary" style="--tint:#f1e3ff"><i class="i">🎭</i><b>מילון ההמצאות</b><span>מילה עברית נדירה ואמיתית. ממציאים פירוש ומבלבלים את כולם.</span></a>
-      <a class="g" href="party/?g=closest" style="--tint:#dff3ff"><i class="i">🎯</i><b>הכי קרוב</b><span>שאלות שהתשובה היא מספר. לא צריך לדעת, רק לנחש הכי קרוב.</span></a>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="sec">חידונים</h2>
-    <div class="grid">
-      <a class="g" href="hanukkah/" style="--tint:#fff1c9"><i class="i">🕎</i><b>חידון האורים</b><span>טריוויה של חנוכה, כ־100 שאלות ב־3 רמות.</span></a>
-      <a class="g" href="aya/" style="--tint:#ffe0ea"><i class="i">🎂</i><b>החידון של איה</b><span>כמה טוב אתם מכירים את ילדת יום ההולדת?</span></a>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="sec">איך משחקים?</h2>
-    <div class="how">
-      <div class="step"><span class="n">1</span><span>פותחים את <b>ערב משחקים</b> במחשב או בטלוויזיה, ובוחרים חג ומשחק.</span></div>
-      <div class="step"><span class="n">2</span><span>כל אחד סורק את הריבוע שעל המסך עם הטלפון, כותב שם ובוחר דמות.</span></div>
-      <div class="step"><span class="n">3</span><span>בוחרים: כל אחד לעצמו או קבוצות. ומתחילים! 🎉</span></div>
-    </div>
-  </section>
-  <p class="foot">🔊 הכפתור בפינה מכבה ומדליק מוזיקה וצלילים, ומשנה את העוצמה.</p>
-</div>
+<div class="app" id="app"></div>
+<script>window.PARTY_BASE = "";</script>
+<script src="engine/peerjs.min.js"></script>
+<script src="engine/qrcode.js"></script>
+<script src="engine/common.js"></script>
 <script src="engine/art.js"></script>
-<script>document.getElementById("hero").innerHTML = ART.menorah(8, true);</script>
+<script src="engine/party.js"></script>
+<script src="party/games/pingpong.js"></script>
+<script src="party/games/together.js"></script>
+<script src="party/games/oneline.js"></script>
+<script src="party/games/halfhalf.js"></script>
+<script src="party/games/whowrote.js"></script>
+<script src="party/games/dictionary.js"></script>
+<script src="party/games/closest.js"></script>
 </body>
 </html>

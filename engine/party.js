@@ -3,6 +3,7 @@
   const { esc, SFX, Music } = FG;
   const st = FG.store("party");
   const app = document.getElementById("app");
+  const BASE = window.PARTY_BASE != null ? window.PARTY_BASE : "../";
   document.documentElement.classList.add("tv");
 
   const HOLIDAYS = [
@@ -51,7 +52,7 @@
     });
   }
   function joinUrl() {
-    const base = new URL("../play/", location.href).href.split("?")[0];
+    const base = new URL(BASE + "play/", location.href).href.split("?")[0];
     const sp = new URLSearchParams(location.search), qp = new URLSearchParams();
     qp.set("c", S.code || ""); if (sp.get("peer")) qp.set("peer", sp.get("peer"));
     return base + "?" + qp.toString();
@@ -348,13 +349,14 @@
     } else who = '<div class="pgrid">' + ps.map(chip).join("") + "</div>";
     const g = games[S.set.game];
     app.innerHTML = '<div class="screen hub">' +
-      '<div class="hubmain"><div class="hubhead"><h1>ערב משחקים</h1><a class="link" href="../">🏠 דף הבית</a></div>' +
+      '<div class="hubmain"><div class="hubhead"><h1>משחקי המשפחה</h1><span class="hublinks"><a class="link" href="' + BASE + 'play/">📱 משחקים מהטלפון? לחצו כאן</a></span></div>' +
       '<div class="gpick">' + order.map(id => { const G = games[id]; return '<button type="button" class="gtile ' + (id === S.set.game ? "on" : "") + '" data-game="' + id + '"><span class="gi">' + G.icon + '</span><b>' + esc(G.title) + "</b><span>" + esc(G.short) + "</span></button>"; }).join("") + "</div>" +
       '<div class="hubopts">' +
       opt("mode", "איך משחקים", [["solo", "כל אחד לעצמו"], ["teams", "בקבוצות"]]) +
       (teamMode() ? opt("teams", "כמה קבוצות", [[2, "2"], [3, "3"], [4, "4"]]) : "") +
       opt("holiday", "החג", HOLIDAYS.map(h => [h[0], h[2] + " " + h[1]])) +
-      opt("aud", "מי משחק", [["family", "👨‍👩‍👧 משפחה עם ילדים"], ["adults", "🧑‍🤝‍🧑 מבוגרים"]]) + "</div></div>" +
+      opt("aud", "מי משחק", [["family", "👨‍👩‍👧 משפחה עם ילדים"], ["adults", "🧑‍🤝‍🧑 מבוגרים"]]) + "</div>" +
+      '<div class="quizrow"><span class="seglab">חידונים</span><a class="qlink" href="' + BASE + 'hanukkah/">🕎 חידון האורים</a><a class="qlink" href="' + BASE + 'aya/">🎂 החידון של איה</a></div></div>' +
       '<div class="hubside"><div class="joinbox"><div class="qr" id="qr"></div><div class="how"><b>מצטרפים מהטלפון</b><span>סורקים, או נכנסים לאתר<br>ומקלידים את הקוד:</span>' +
       '<div class="code">' + (S.code ? esc(S.code) : "····") + '</div><span class="net ' + (S.online ? "" : "off") + '">' + (S.online ? "" : "מתחבר…") + "</span></div></div>" +
       '<div class="who"><h2>מי משחק? <span>' + (ps.length ? ps.length + " שחקנים" : "") + "</span></h2>" + who + "</div>" +
