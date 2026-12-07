@@ -134,6 +134,10 @@
     good() { [1319, 1568, 2093].forEach((f, i) => tone(f, i * .07, .3, "sine", .16)); },
     bad() { sweep(330, 200, 0, .45, "triangle", .14); },
     drum() { for (let i = 0; i < 24; i++) knock(i * .1, 300 + (i % 2) * 40, .1 + i * .006); },
+    pong(hi) { const f = hi ? 1180 : 880; tone(f, 0, .12, "sine", .28); tone(f * 1.5, 0, .05, "triangle", .1); },
+    whoosh() { sweep(1400, 300, 0, .35, "sine", .08); },
+    pop() { sweep(500, 1300, 0, .12, "sine", .18); },
+    miss() { sweep(500, 120, 0, .6, "sawtooth", .07); tone(150, .1, .5, "sine", .2); },
     fanfare() { [[523,0],[659,.15],[784,.3],[1047,.45],[784,.7],[1047,.85]].forEach(([f, t]) => { tone(f, t, .5, "triangle", .2); tone(f / 2, t, .5, "sine", .1); }); }
   };
 
@@ -179,5 +183,5 @@
     })();
   }
 
-  window.FG = { PREFIX, peerOptions, SHAPES, esc, store, wakeLock, SFX, Music, mountSoundUI, confetti };
+  window.FG = { tone, sweep, PREFIX, peerOptions, SHAPES, esc, store, wakeLock, SFX, Music, mountSoundUI, confetti };
 })();

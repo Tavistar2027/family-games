@@ -69,6 +69,7 @@
     const s = state; if (!s) return;
     setTheme(s.theme);
     clearInterval(qTimer);
+    if (s.v && window.PartyPhone) return PartyPhone.render(s, { app, send: m => { if (conn && conn.open) conn.send(m); } });
     const key = s.t + ":" + s.n + ":" + s.answered;
     const fresh = key !== lastKey; lastKey = key;
     if (s.t === "lobby") return renderWait("נכנסת, " + s.name + "!", "מחכים שכולם יצטרפו. מסתכלים על הטלוויזיה 📺");
