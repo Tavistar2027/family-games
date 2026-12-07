@@ -37,7 +37,7 @@
     if (!ac) {
       try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
       master = ac.createGain(); master.gain.value = muted ? 0 : vol; master.connect(ac.destination);
-      musicBus = ac.createGain(); musicBus.gain.value = 0.55; musicBus.connect(master);
+      musicBus = ac.createGain(); musicBus.gain.value = 1; musicBus.connect(master);
       sfxBus = ac.createGain(); sfxBus.gain.value = 1; sfxBus.connect(master);
     }
     if (ac.state === "suspended") ac.resume();
@@ -85,7 +85,7 @@
   Object.values(TRACKS).forEach(t => { if (!t.mel) return; t.at = {}; let b = 0; t.mel.forEach(([m, d]) => { t.at[b] = m; b += d; }); });
   const PADS = [[60,64,67],[57,60,64],[53,57,60],[55,59,62]];
   const PENT = [72,74,76,79,81,84,86,88];
-  let track = sst.get("track", "calm"); if (!TRACKS[track] && track !== "off") track = "calm";
+  let track = sst.get("track", "waltz"); if (!TRACKS[track] && track !== "off") track = "waltz";
   let musicOn = false, mTimer = null, mNext = 0, mBeat = 0;
   function musicStep() {
     const a = audio(); if (!a) return;
@@ -93,7 +93,7 @@
     while (mNext < a.currentTime + 0.3) {
       const i = mBeat;
       if (T.pads) {
-        if (i % 4 === 0) { const ch = PADS[(i / 4) % 4]; ch.forEach(m => note(mtof(m), mNext, 3.4, "sine", 0.035, musicBus, 0.7)); note(mtof(ch[0] - 12), mNext, 3.4, "sine", 0.05, musicBus, 0.5); }
+        if (i % 4 === 0) { const ch = PADS[(i / 4) % 4]; ch.forEach(m => note(mtof(m), mNext, 3.4, "triangle", 0.06, musicBus, 0.7)); note(mtof(ch[0] - 12), mNext, 3.4, "sine", 0.08, musicBus, 0.5); }
         if (i % 4 === 2 && Math.random() < .6) note(mtof(PENT[(Math.random() * PENT.length) | 0]), mNext, 1.8, "sine", 0.025, musicBus, 0.01);
       } else if (T.bells) {
         if (Math.random() < .5) note(mtof(PENT[(Math.random() * PENT.length) | 0]), mNext, 2.2, "sine", 0.045, musicBus, 0.005);
@@ -116,7 +116,7 @@
     },
     stop() { musicOn = false; clearInterval(mTimer); updateUI(); },
     choose(t) { track = t; sst.set("track", t); Music.stop(); if (t !== "off") Music.start(); },
-    level(x) { if (musicBus) musicBus.gain.setTargetAtTime(0.55 * x, ac.currentTime, 0.4); },
+    level(x) { if (musicBus) musicBus.gain.setTargetAtTime(1 * x, ac.currentTime, 0.4); },
     get on() { return musicOn; }
   };
 
@@ -158,7 +158,20 @@
     ui.querySelector("#vol").oninput = e => { audio(); vol = Number(e.target.value) / 100; muted = vol === 0; applyVol(); updateUI(); };
     const tk = ui.querySelector("#trk"); if (tk) { tk.value = track; tk.onchange = () => { audio(); Music.choose(tk.value); }; }
     updateUI();
-    if (opts && opts.music) document.addEventListener("pointerdown", () => { audio(); if (!musicOn && !muted) Music.start(); }, { once: true });
+    if (opts && opts.music) {
+      // הדפדפן לא מרשה צליל לפני שנוגעים בדף: מציגים הודעה עד הלחיצה הראשונה
+      const hint = document.createElement("button"); hint.type = "button"; hint.className = "soundhint";
+      hint.textContent = "🎵 לחצו כאן כדי להפעיל מוזיקה"; document.body.appendChild(hint);
+      if (muted || vol === 0) hint.textContent = "🔇 המוזיקה מושתקת. לחצו כאן כדי להפעיל";
+      const kick = e => {
+        const a = audio(); if (!a) return;
+        if (e && e.target === hint) { muted = false; if (vol < 0.1) vol = 0.7; if (track === "off") { track = "waltz"; sst.set("track", track); const tk = ui.querySelector("#trk"); if (tk) tk.value = track; } applyVol(); updateUI(); }
+        if (a.state === "suspended") a.resume();
+        if (!musicOn && !muted && track !== "off") Music.start();
+        if (musicOn || muted || track === "off") hint.remove();
+      };
+      ["pointerdown", "keydown", "touchend"].forEach(ev => document.addEventListener(ev, kick, true));
+    }
   }
 
   function confetti(ms) {
