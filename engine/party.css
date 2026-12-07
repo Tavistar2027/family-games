@@ -258,3 +258,6 @@ html.phone .homebtn{display:none}
   .hubhead{flex-direction:column;align-items:stretch;gap:.8rem}
   .hublinks a{display:block;background:var(--gold);color:#3a2400;border-radius:999px;padding:.7rem 1rem;font-size:1.25rem;text-align:center;font-weight:600}
 }
+.ppcount{font-family:var(--display);font-size:16rem;line-height:1;color:var(--gold);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.pppass{background:rgba(255,112,134,.2);color:#ffd3d9;border-radius:999px;padding:.3rem 1.2rem;font-size:1.5rem;animation:pop .4s}
+.ppside small{color:var(--good);font-family:var(--display);font-size:1.3rem}
