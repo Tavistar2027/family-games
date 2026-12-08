@@ -17,7 +17,7 @@
   ];
 
   PARTY.register({
-    id: "oneline", icon: "✏️", title: "קו אחד", short: "מציירים בקו אחד, כולם מנחשים בלייב", min: 2,
+    id: "oneline", icon: "✏️", title: "קו אחד", short: "מציירים בקו אחד, כולם מנחשים בלייב", min: 1,
     finalTitle: "אמני הקו האחד!",
     rules: [
       "בכל תור מישהו אחר מצייר. הוא מקבל בטלפון <b>מילה סודית</b> ומצייר אותה <b>בקו אחד</b>: שמים אצבע ולא מרימים, ואסור לעבור פעמיים על אותו קו!",
@@ -77,7 +77,7 @@
             onLive: (pid, val, end, final) => {
               if (pid === artist) {
                 if (val && val.s) { art = val; const fr = document.getElementById("olframe"); if (fr) fr.innerHTML = PARTY.drawingSVG(art); }
-                if (final) c.patch(pid, { sent: true });
+                if (final) { c.patch(pid, { sent: true }); if (!guessers().length) setTimeout(end, 800); }
                 return;
               }
               if (typeof val !== "string" || solved.includes(pid)) return;

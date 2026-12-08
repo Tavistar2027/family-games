@@ -226,6 +226,7 @@
         if (left <= -grace) finish();
       }, 100);
       setTimeout(() => { const b = document.getElementById("skip"); if (b) b.onclick = finish; updateCount(); }, 0);
+      if (!who.length) setTimeout(finish, 300); // אין מי שיענה (למשל משחק לבד)
     });
   }
   // סיבוב חי: טיימר + הודעות "live" מהטלפונים, עד שנגמר הזמן או שקוראים ל-end()

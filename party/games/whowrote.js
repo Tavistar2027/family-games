@@ -24,7 +24,7 @@
   ];
 
   PARTY.register({
-    id: "whowrote", icon: "🕵️", title: "מי כתב את זה?", short: "כמה טוב אתם מכירים אחד את השני?", min: 3,
+    id: "whowrote", icon: "🕵️", title: "מי כתב את זה?", short: "כמה טוב אתם מכירים אחד את השני?", min: 1,
     finalTitle: "הבלשים של המשפחה!",
     rules: [
       "בטלוויזיה מופיעה שאלה אישית, למשל: <b>איזה כוח-על היית רוצה?</b>",
@@ -50,7 +50,7 @@
           onIn: pid => { c.SFX.answerIn(); const el = document.querySelector('#tgwho [data-p="' + pid + '"]'); if (el) el.classList.add("done"); }
         });
         const authors = c.shuffle(Object.keys(ans));
-        if (authors.length < 2) { c.tv(c.top() + '<div class="olintro"><h2>צריך לפחות שתי תשובות 🙈</h2></div><div class="navrow"><span></span><button class="btn big" id="next">ממשיכים</button></div>'); await c.next(); continue; }
+        if (authors.length < 1) { c.tv(c.top() + '<div class="olintro"><h2>אף אחד לא ענה 🙈</h2></div><div class="navrow"><span></span><button class="btn big" id="next">ממשיכים</button></div>'); await c.next(); continue; }
         const suspects = authors.map(pid => ({ pid, t: c.name(pid), e: c.av(pid) }));
         const tally = {};
         for (let i = 0; i < authors.length; i++) {
