@@ -73,16 +73,16 @@
     if (!on && b) b.remove();
   }
 
-  // כפתור "משחק אחר": רק בטלפון של מי שמנהל/ת (השחקן/ית הראשון/ה), באמצע משחק
+  // כפתור "למסך הבית": רק בטלפון של מי שמנהל/ת (השחקן/ית הראשון/ה), באמצע משחק
   function homeBtn(s) {
     let b = document.getElementById("phome");
     if (!s.boss) { if (b) b.remove(); return; }
     if (b) return;
-    b = document.createElement("button"); b.id = "phome"; b.type = "button"; b.className = "phomebtn"; b.textContent = "🏠 משחק אחר";
+    b = document.createElement("button"); b.id = "phome"; b.type = "button"; b.className = "phomebtn"; b.textContent = "🏠 למסך הבית";
     b.onclick = () => {
       if (document.getElementById("pconf")) return;
       const m = document.createElement("div"); m.id = "pconf"; m.className = "pconfirm";
-      m.innerHTML = '<div><h2>לצאת למשחק אחר?</h2><div>המשחק ייעצר לכולם וחוזרים לבחירת משחק בטלוויזיה.</div><div class="row2"><button class="btn" id="py">כן, לצאת</button><button class="btn ghost" id="pn">ממשיכים</button></div></div>';
+      m.innerHTML = '<div><h2>לחזור למסך הבית?</h2><div>המשחק ייעצר לכולם והטלוויזיה תחזור למסך הבית.</div><div class="row2"><button class="btn" id="py">כן, למסך הבית</button><button class="btn ghost" id="pn">ממשיכים</button></div></div>';
       document.body.appendChild(m);
       m.querySelector("#py").onclick = () => { m.remove(); if (conn && conn.open) conn.send({ t: "home" }); };
       m.querySelector("#pn").onclick = () => m.remove();

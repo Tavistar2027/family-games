@@ -459,11 +459,11 @@
   function askHome() {
     if (S.phase === "lobby" || document.getElementById("modal")) return;
     const m = document.createElement("div"); m.className = "modal"; m.id = "modal";
-    m.innerHTML = '<div class="sheet" style="width:auto;text-align:center"><h2>לצאת למשחק אחר?</h2><p>חוזרים למסך הבית לבחור משחק. השחקנים נשארים מחוברים עם אותו קוד.</p><div class="row2" style="justify-content:center"><button class="btn" id="y">כן, למשחק אחר</button><button class="btn ghost" id="n">לא, ממשיכים</button></div></div>';
+    m.innerHTML = '<div class="sheet" style="width:auto;text-align:center"><h2>לחזור למסך הבית?</h2><p>המשחק ייעצר. השחקנים נשארים מחוברים עם אותו קוד.</p><div class="row2" style="justify-content:center"><button class="btn" id="y">כן, למסך הבית</button><button class="btn ghost" id="n">לא, ממשיכים</button></div></div>';
     document.body.appendChild(m); m.querySelector("#y").onclick = () => { m.remove(); backToLobby(); }; m.querySelector("#n").onclick = () => m.remove();
   }
   function mountHomeBtn() {
-    const b = document.createElement("button"); b.className = "homebtn"; b.type = "button"; b.textContent = "🏠 משחק אחר";
+    const b = document.createElement("button"); b.className = "homebtn"; b.type = "button"; b.textContent = "🏠 למסך הבית";
     b.title = "חזרה למסך הבית לבחירת משחק"; b.onclick = askHome;
     const ui = document.querySelector(".soundui") || document.body;
     const cc = document.createElement("span"); cc.id = "ccode"; cc.className = "ccode";
