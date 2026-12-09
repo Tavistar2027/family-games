@@ -79,6 +79,8 @@
     } else if (d.t === "live") {
       const pid = conn.pid; if (!pid || !S.onLive) return;
       S.onLive(pid, d);
+    } else if (d.t === "home") {
+      if (conn.pid && conn.pid === bossPid() && S.phase !== "lobby") { const mm = document.getElementById("modal"); if (mm) mm.remove(); backToLobby(); }
     } else if (d.t === "in") {
       const pid = conn.pid; if (!pid || !S.inbox) return;
       S.inbox(pid, d);
@@ -137,6 +139,7 @@
     let v = S.views[pid] || S.views["*"] || { v: "wait", k: "lobby", emoji: p.av, title: "נכנסת, " + (p.name || "") + "!", sub: "מחכים שכולם יצטרפו. מסתכלים על הטלוויזיה 📺" };
     v = Object.assign({}, v);
     if (v.endAt) { v.ms = Math.max(0, v.endAt - Date.now()); delete v.endAt; }
+    if (S.phase !== "lobby" && pid === bossPid()) v.boss = 1;
     return Object.assign(head, v);
   }
   function setView(target, view) {
@@ -452,17 +455,22 @@
   });
   function confirmStop() { return true; }
 
-  // כפתור קבוע לחזרה ללובי באמצע משחק
+  // כפתור קבוע לחזרה ללובי (בחירת משחק) מכל מסך
+  function askHome() {
+    if (S.phase === "lobby" || document.getElementById("modal")) return;
+    const m = document.createElement("div"); m.className = "modal"; m.id = "modal";
+    m.innerHTML = '<div class="sheet" style="width:auto;text-align:center"><h2>לצאת למשחק אחר?</h2><p>חוזרים למסך הבית לבחור משחק. השחקנים נשארים מחוברים עם אותו קוד.</p><div class="row2" style="justify-content:center"><button class="btn" id="y">כן, למשחק אחר</button><button class="btn ghost" id="n">לא, ממשיכים</button></div></div>';
+    document.body.appendChild(m); m.querySelector("#y").onclick = () => { m.remove(); backToLobby(); }; m.querySelector("#n").onclick = () => m.remove();
+  }
   function mountHomeBtn() {
-    const b = document.createElement("button"); b.className = "homebtn"; b.type = "button"; b.textContent = "⏹ עצירה";
-    b.title = "חזרה לבחירת משחק";
-    b.onclick = () => { if (S.phase === "lobby") return; const m = document.createElement("div"); m.className = "modal"; m.id = "modal";
-      m.innerHTML = '<div class="sheet" style="width:auto;text-align:center"><h2>לעצור את המשחק?</h2><p>חוזרים לבחירת משחק. השחקנים נשארים מחוברים.</p><div class="row2" style="justify-content:center"><button class="btn" id="y">כן, לעצור</button><button class="btn ghost" id="n">לא, ממשיכים</button></div></div>';
-      document.body.appendChild(m); m.querySelector("#y").onclick = () => { m.remove(); backToLobby(); }; m.querySelector("#n").onclick = () => m.remove(); };
+    const b = document.createElement("button"); b.className = "homebtn"; b.type = "button"; b.textContent = "🏠 משחק אחר";
+    b.title = "חזרה למסך הבית לבחירת משחק"; b.onclick = askHome;
     const ui = document.querySelector(".soundui") || document.body;
     const cc = document.createElement("span"); cc.id = "ccode"; cc.className = "ccode";
     ui.appendChild(cc); ui.appendChild(b);
   }
+  // מי יכול לעצור מהטלפון: השחקן/ית הראשון/ה שמחובר/ת
+  const bossPid = () => { const o = online(); return o.length ? o[0].pid : null; };
 
   function init() {
     const want = new URLSearchParams(location.search).get("g");

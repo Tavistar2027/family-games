@@ -412,6 +412,17 @@
   }
 
   FG.mountSoundUI({ music: true });
+  (function () { // חזרה לאתר הראשי (כל המשחקים) מכל מסך
+    const b = document.createElement("button"); b.type = "button"; b.className = "homebtn"; b.textContent = "🏠 כל המשחקים";
+    b.onclick = () => {
+      if (S.phase === "lobby") { location.href = "../"; return; }
+      if (document.getElementById("modal")) return;
+      const m = modal();
+      m.innerHTML = '<div class="sheet" style="width:auto;text-align:center"><h2>לצאת מהחידון?</h2><p>חוזרים לאתר הראשי עם כל המשחקים.</p><div class="row2" style="justify-content:center"><button class="btn" id="y">כן, לצאת</button><button class="btn ghost" id="n">ממשיכים</button></div></div>';
+      m.querySelector("#y").onclick = () => { location.href = "../"; }; m.querySelector("#n").onclick = () => m.remove();
+    };
+    (document.querySelector(".soundui") || document.body).appendChild(b);
+  })();
   render();
   startPeer();
   window.__host = S;

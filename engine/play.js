@@ -73,11 +73,29 @@
     if (!on && b) b.remove();
   }
 
+  // כפתור "משחק אחר": רק בטלפון של מי שמנהל/ת (השחקן/ית הראשון/ה), באמצע משחק
+  function homeBtn(s) {
+    let b = document.getElementById("phome");
+    if (!s.boss) { if (b) b.remove(); return; }
+    if (b) return;
+    b = document.createElement("button"); b.id = "phome"; b.type = "button"; b.className = "phomebtn"; b.textContent = "🏠 משחק אחר";
+    b.onclick = () => {
+      if (document.getElementById("pconf")) return;
+      const m = document.createElement("div"); m.id = "pconf"; m.className = "pconfirm";
+      m.innerHTML = '<div><h2>לצאת למשחק אחר?</h2><div>המשחק ייעצר לכולם וחוזרים לבחירת משחק בטלוויזיה.</div><div class="row2"><button class="btn" id="py">כן, לצאת</button><button class="btn ghost" id="pn">ממשיכים</button></div></div>';
+      document.body.appendChild(m);
+      m.querySelector("#py").onclick = () => { m.remove(); if (conn && conn.open) conn.send({ t: "home" }); };
+      m.querySelector("#pn").onclick = () => m.remove();
+    };
+    document.body.appendChild(b);
+  }
+
   let qTimer = null, qEnd = 0, lastQn = -1;
   function render() {
     const s = state; if (!s) return;
     setTheme(s.theme);
     clearInterval(qTimer);
+    homeBtn(s);
     if (s.v && window.PartyPhone) return PartyPhone.render(s, { app, send: m => { if (conn && conn.open) conn.send(m); } });
     const key = s.t + ":" + s.n + ":" + s.answered;
     const fresh = key !== lastKey; lastKey = key;

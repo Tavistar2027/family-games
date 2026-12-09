@@ -6,7 +6,13 @@
 .link:hover{text-decoration:underline}
 
 /* ---------- כפתורים קבועים ---------- */
-.soundui .homebtn{font-size:1.05rem;opacity:.8;background:rgba(255,255,255,.1);border-radius:999px;padding:.15rem .7rem;color:var(--cream)}
+body:not(.inlobby) .soundui{opacity:.95}
+.phomebtn{position:fixed;top:.5rem;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:25;background:rgba(255,255,255,.14);color:var(--cream);border:0;border-radius:999px;padding:.35rem .8rem;font-size:.95rem;font-family:var(--body)}
+.pconfirm{position:fixed;inset:0;z-index:40;background:rgba(8,10,30,.8);display:grid;place-items:center;padding:1.5rem}
+.pconfirm>div{background:var(--card);color:var(--cardink);border-radius:1.2rem;padding:1.4rem;text-align:center;max-width:22rem}
+.pconfirm h2{font-size:1.5rem;margin-bottom:.6rem}
+.pconfirm .btn.ghost{color:var(--cardink);border-color:rgba(0,0,0,.25)}
+.pconfirm .row2{display:flex;gap:.6rem;justify-content:center;margin-top:1rem}
 .ccode{font-family:var(--display);color:var(--gold);font-size:1.2rem}
 .ccode:empty{display:none}
 .topspace{width:34rem;flex:none}

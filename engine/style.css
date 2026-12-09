@@ -169,6 +169,7 @@ button.mark{outline:.15rem dashed rgba(255,255,255,.35)}
 /* כפתור צליל */
 .soundui{position:fixed;top:2vh;inset-inline-end:4vw;z-index:20;display:flex;align-items:center;gap:.6rem;background:rgba(10,12,40,.55);border-radius:999px;padding:.4rem .9rem;opacity:.55;transition:opacity .2s;font-size:1.3rem}
 .soundui:hover,.soundui:focus-within{opacity:1}
+.soundui .homebtn{font-size:1.15rem;opacity:1;background:var(--gold);color:#2b2340;font-family:var(--display);border-radius:999px;padding:.25rem .9rem;cursor:pointer}
 .soundui button{font-size:1.6rem;line-height:1;opacity:.5}
 .soundui button#mute,.soundui button.on{opacity:1}
 .soundui input{width:8rem;accent-color:var(--gold);direction:ltr}
