@@ -1,0 +1,73 @@
+/* ===== עיצוב "מסיבה" בוגר: צבעים חזקים, פונט עבה, מסגרות כהות וצללים חדים ===== */
+:root{
+  --ink:#170f33; --night:#2a1a66; --night2:#5332d0; --card:#ffffff; --cardink:#170f33;
+  --gold:#ffd23f; --cream:#ffffff; --soft:#d4ccff; --line:rgba(255,255,255,.25);
+  --a0:#4d7cfe; --a1:#ff9f1c; --a2:#12c2a6; --a3:#ff4f8b; --good:#1fc46b; --bad:#ff4d6d;
+  --display:"Rubik","Arial Hebrew",Arial,sans-serif;
+}
+body{background-color:var(--night);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20opacity%3D%27.07%27%3E%3Cpath%20d%3D%27M30%2040h24M42%2028v24%27/%3E%3Ccircle%20cx%3D%27170%27%20cy%3D%2750%27%20r%3D%2714%27/%3E%3Cpath%20d%3D%27M90%20150q15-20%2030%200t30%200%27/%3E%3Crect%20x%3D%27175%27%20y%3D%27150%27%20width%3D%2726%27%20height%3D%2726%27%20rx%3D%276%27%20transform%3D%27rotate%2818%20188%20163%29%27/%3E%3Cpath%20d%3D%27M40%20190l14%2024h-28z%27/%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%2780%27%20r%3D%275%27%20fill%3D%27white%27/%3E%3C/svg%3E"),radial-gradient(120% 90% at 50% 0%,var(--night2),var(--night) 70%);background-size:24vh 24vh,100% 100%}
+body::before{display:none}
+.ans .votes, .answered b, .bkcard .bkn, .bkcard .bkt, .bkq, .blanks, .btn, .cans b, .ccode, .clscreen .ans, .code, .cpin b, .dopt .dn, .field input.codein, .gcard b, .gtile b, .gw, .hhname, .hhnum, .hhpair .plus, .joinbox .how b, .mark .pts, .numpreview, .numrow input, .olanswer, .olblanks, .olfeed, .olopt, .pbigword, .pch .pn, .pod .block, .pod .nm, .ppcat, .ppcount, .ppletter, .ppmiss, .pppoint, .ppside b, .ppside small, .ppw.last, .pq.big, .ptimer b, .qtext, .row .rk, .row .sc, .secs, .soundui .homebtn, .tgg .tgn, .tgg .tgpts, .tgg .tgw, .tgword, .top .brand, .tscore b, .verdict, .wwauthor, .wwcard, h1, h2, h3{font-weight:900;letter-spacing:-.01em}
+h1,h2,h3{font-weight:900}
+.top .brand,.hubhead h1{color:var(--gold);text-shadow:.25rem .3rem 0 var(--ink)}
+
+/* פאנלים לבנים עם מסגרת וצל חד */
+.ans, .bkcard, .dopt, .field input, .gcard, .hhc, .joinbox, .numrow input, .olframe, .olopt, .pad, .pbigword, .pbtn, .pbtn.c0, .pbtn.c1, .pbtn.c2, .pbtn.c3, .pch, .pconfirm>div, .pform textarea, .ppcard, .ppside.on, .ppw.last, .pq, .qcard, .readcard, .rulecard, .sheet, .tgg.win, .tgword, .wwcard{border:.3rem solid var(--ink)!important;box-shadow:0 .55rem 0 var(--ink)!important}
+.ans{border:.3rem solid var(--ink)!important}
+.pq,.pch,.pbtn,.pform textarea,.numrow input,.field input,.pconfirm>div,.pad,.pbigword{border-width:.2rem!important;box-shadow:0 .3rem 0 var(--ink)!important}
+
+/* כפתורים */
+.btn{background:var(--gold);color:var(--ink);border:.3rem solid var(--ink);border-radius:1.1rem;box-shadow:0 .5rem 0 var(--ink);font-weight:900}
+.btn:active{transform:translateY(.35rem);box-shadow:0 .15rem 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);border:.2rem solid var(--ink);box-shadow:0 .3rem 0 var(--ink);font-weight:700}
+.sheet .btn.ghost{background:#fff}
+.seg button,.qlink,.link.chip{background:rgba(255,255,255,.12);border:.18rem solid rgba(255,255,255,.35);color:#fff;font-weight:600}
+.seg button.on{background:var(--gold);color:var(--ink);border-color:var(--ink);box-shadow:0 .25rem 0 var(--ink)}
+.rulecard .seg button{background:#f1edff;border-color:#d9d0ff;color:var(--ink)}
+.rulecard .seg button.on{background:var(--gold);border-color:var(--ink)}
+
+/* משבצות משחקים במסך הבית */
+.gtile{background:#fff;color:var(--ink);border:.3rem solid var(--ink);box-shadow:0 .5rem 0 var(--ink)}
+.gtile:hover{background:#fff;transform:translateY(-.5vh) rotate(-1deg)}
+.gtile.on{background:var(--gold);border-color:var(--ink);box-shadow:0 .5rem 0 var(--ink);transform:rotate(-1.5deg) scale(1.04)}
+.gtile *{color:var(--ink)!important}
+.gtile p,.gtile small,.gtile .gs{opacity:.75}
+
+/* צ'יפים של שחקנים, ניקוד ותגיות */
+.pchip{background:#fff;color:var(--ink);border:.2rem solid var(--ink);box-shadow:0 .25rem 0 var(--ink)}
+.pchip *{color:var(--ink)}
+.row{background:#fff;color:var(--ink);border:.25rem solid var(--ink);box-shadow:0 .35rem 0 var(--ink)}
+.row.r1{background:var(--gold)}
+.tgmode,.pbadge{border:.2rem solid var(--ink);box-shadow:0 .3rem 0 var(--ink)}
+.mark{background:rgba(255,255,255,.14);color:#fff}
+.empty{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35)}
+.bkq{background:var(--ink);border:.3rem solid #fff;box-shadow:0 .55rem 0 rgba(0,0,0,.4)}
+.code{color:var(--a3)!important}
+
+/* פס עליון של צליל וכפתור הבית */
+.soundui{background:var(--ink);opacity:1;border:.18rem solid rgba(255,255,255,.25)}
+.soundui .homebtn{border:.18rem solid var(--ink);box-shadow:0 0 0 .15rem var(--gold)}
+.soundhint{border:.25rem solid var(--ink);box-shadow:0 .4rem 0 var(--ink);color:var(--ink)}
+.modal,.pconfirm{background:rgba(23,15,51,.82)}
+
+/* טיימר */
+.candlebar{border:.25rem solid var(--ink);background:#fff}
+.wax{background:linear-gradient(90deg,var(--a2),var(--gold))}
+.wax.hurry{background:var(--bad)}
+
+/* טלפון */
+html.phone .phomebtn{background:var(--ink);border:.18rem solid rgba(255,255,255,.4)}
+.avs button{background:rgba(255,255,255,.12)}
+.avs button.on{background:var(--gold);box-shadow:0 0 0 .2rem var(--ink)}
+.candlebar{border-radius:1.4vh;overflow:hidden}
+.wax{border-radius:0}
+.wax::after{display:none}
+.rulecard{padding-block:2.4vh 2.6vh;gap:1.4vh}
+.rulecard .ricon{font-size:5rem;line-height:1}
+.rulecard h1,.ricon+h1{color:var(--night2)}
+.rulecard ol b{color:var(--a3)}
+.rulecard .seglab{color:#5b5378;font-weight:700}
+html.phone body{background-size:150px 150px,100% 100%}
+.bkcard{width:22vw;min-height:16vh}
+.bkcard .bkt{font-size:2.3rem}
+.bkq.small{font-size:2.8rem}
