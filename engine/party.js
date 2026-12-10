@@ -428,7 +428,8 @@
   function showRules() {
     const G = games[S.set.game];
     S.phase = "rules"; SFX.unlock(); FG.wakeLock();
-    const gs = S.set.gs[G.id] = Object.assign({}, ...(G.settings || []).map(s => ({ [s.k]: s.def })), S.set.gs[G.id] || {});
+    const defOf = s => typeof s.def === "function" ? s.def(S.set) : s.def;
+    const gs = S.set.gs[G.id] = Object.assign({}, ...(G.settings || []).map(s => ({ [s.k]: defOf(s) })), S.set.gs[G.id] || {}, ...(G.settings || []).filter(s => s.fresh).map(s => ({ [s.k]: defOf(s) })));
     const draw = () => {
       app.innerHTML = '<div class="screen rules enter"><div class="rulecard"><div class="ricon">' + G.icon + "</div><h1>" + esc(G.title) + "</h1>" +
         "<ol>" + G.rules.map(r => "<li>" + r + "</li>").join("") + "</ol>" +
