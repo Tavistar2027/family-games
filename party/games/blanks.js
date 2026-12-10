@@ -431,10 +431,10 @@
         }
 
         // ----- שלב 2: מציגים את התשובות -----
-        const cardsHTML = (win, votes) => '<div class="bkcards">' + authors.map((a, k) => {
+        const cardsHTML = (win, votes, by) => '<div class="bkcards">' + authors.map((a, k) => {
           const isW = win && win.includes(a);
           return '<div class="bkcard' + (isW ? " win" : "") + '" style="animation-delay:' + (k * .12) + 's"><span class="bkn">' + (k + 1) + '</span><div class="bkt">' + esc(subs[a]) + "</div>" +
-            (win ? '<div class="bkby">' + esc(c.av(a)) + " " + esc(c.name(a)) + (votes && votes[a] ? " · " + votes[a] + " 👍" : "") + "</div>" : "") + "</div>";
+            (by ? '<div class="bkby">' + esc(c.av(a)) + " " + esc(c.name(a)) + (votes && votes[a] ? " · " + votes[a] + " 👍" : "") + "</div>" : "") + "</div>";
         }).join("") + "</div>";
         const showCards = sub => c.tv(c.top(label) + '<div class="tgprompt small"><div class="bkq small">' + blankHTML(P, esc) + "</div></div>" + cardsHTML() +
           '<div class="wwhint muted big">' + sub + "</div>" + c.timerRow(), "tgscreen");
@@ -473,7 +473,7 @@
         const w = winners[0];
         const head = w ? '<div class="bkwin"><div class="bkq">' + fill(P, subs[w], esc) + '</div><div class="wwauthor"><span class="av">' + esc(c.av(w)) + "</span><span>" + esc(c.name(w)) + (winners.length > 1 ? " ועוד " + (winners.length - 1) : "") + " +" + (votes ? votes[w] * 100 : pts) + "</span></div></div>"
           : '<div class="bkwin"><h2>' + (judge ? "השופט/ת לא בחר/ה הפעם 😴" : "אף אחד לא הצביע 😴") + "</h2></div>";
-        c.tv(c.top(label) + head + cardsHTML(authors, votes) +
+        c.tv(c.top(label) + head + cardsHTML(winners, votes, true) +
           '<div class="navrow"><span></span><button class="btn big" id="next">' + (r === prompts.length - 1 ? "לתוצאות! 🏆" : "הסיבוב הבא ⏭") + "</button></div>", "tgscreen");
         c.SFX.drum(); setTimeout(() => w ? c.SFX.good() : c.SFX.bad(), 1200);
         c.online().forEach(p => {

@@ -71,3 +71,4 @@ html.phone body{background-size:150px 150px,100% 100%}
 .bkcard{width:22vw;min-height:16vh}
 .bkcard .bkt{font-size:2.3rem}
 .bkq.small{font-size:2.8rem}
+.bkcard.win{background:var(--gold);border-color:var(--ink)!important;box-shadow:0 .55rem 0 var(--ink),0 0 0 .5rem rgba(255,255,255,.35)!important}
