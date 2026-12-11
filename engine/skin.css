@@ -201,3 +201,9 @@ html.phone body{background-size:150px 150px,100% 100%}
 .hub3 .gobar .setbtn{font-size:1.4rem;padding:.3rem .7rem}
 .hub3{grid-template-rows:auto 1fr auto .8fr}.hub3 .gcards{align-self:end}.hub3 .gobar{align-self:start;margin-top:.6rem}
 .hub3{grid-template-rows:auto minmax(0,1fr)}.gcenter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;align-self:center;padding-bottom:4vh}.hub3 .gcards,.hub3 .gobar{align-self:auto;margin:0}
+/* v6: הגוונים הקודמים: קלפים לבנים, מסגרת כהה, צהוב לנבחר */
+.gcard2{background:#fff;color:var(--ink)}
+.gcard2::before{display:none}
+.gcard2 b{text-shadow:none;color:var(--ink)}
+.gcard2 .gi{filter:none}
+.gcard2.on{background:var(--gold);box-shadow:0 .55rem 0 var(--ink)}
