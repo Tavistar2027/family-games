@@ -371,15 +371,15 @@
       "מי שהקלף שלו נבחר מקבל <b>300 נקודות</b>. כשמשחקים רק שניים, שניהם מצביעים, וכל קול שווה 100."
     ],
     settings: [
-      { k: "deck", label: "קלפים", fresh: 1, def: set => set.aud === "adults" ? "adults" : "kids", opts: [["adults", "🍷 מבוגרים"], ["kids", "🧒 ילדים ומשפחה"]] },
-      { k: "spice", label: "🌶️ פלפל (מבוגרים)", def: 1, opts: [[1, "עם פלפל 🌶️"], [0, "בלי"]] },
+      { k: "deck", label: "קלפים", fresh: 1, def: set => set.aud === "family" ? "kids" : "adults", opts: [["adults", "🍷 מבוגרים"], ["kids", "🧒 ילדים ומשפחה"]] },
+      { k: "spice", label: "🌶️ פלפל (מבוגרים)", fresh: 1, def: set => set.aud === "adults" ? 1 : 0, opts: [[1, "עם פלפל 🌶️"], [0, "בלי"]] },
       { k: "rounds", label: "כמה סיבובים", def: 6, opts: [[4, "4"], [6, "6"], [10, "10"]] },
-      { k: "time", label: "זמן לבחור קלף", def: 45, opts: [[30, "30 שניות"], [45, "45 שניות"], [60, "דקה"]] }
+      { k: "time", label: "זמן לבחור קלף", def: 30, opts: [[30, "30 שניות"], [45, "45 שניות"], [60, "דקה"]] }
     ],
     async run(c) {
       const { esc } = c;
       const rounds = c.gs.rounds || 6, ms = (c.gs.time || 45) * 1000;
-      const adultDeck = (c.gs.deck || (c.adults ? "adults" : "kids")) === "adults";
+      const adultDeck = (c.gs.deck || (c.aud === "family" ? "kids" : "adults")) === "adults";
       const spice = adultDeck && c.gs.spice !== 0;
       const PROMPTS = adultDeck ? (spice ? ADULT_P.concat(SPICY_P) : ADULT_P) : KIDS_P, ANSWERS = adultDeck ? (spice ? ADULT_A.concat(SPICY_A) : ADULT_A) : KIDS_A, dk = adultDeck ? (spice ? "-sp" : "-ad") : "-kd";
       const prompts = c.pick(PROMPTS, rounds, "blanks-p" + dk, { share: 0.5 });

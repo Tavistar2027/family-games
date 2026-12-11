@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>האזור האישי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800;900&family=Secular+One&display=swap">
+<link rel="stylesheet" href="../engine/style.css">
+<link rel="stylesheet" href="../engine/skin.css">
+<style>
+  body{overflow:auto}
+  .pwrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:3vh;padding:6vh 5vw;text-align:center}
+  .pwrap h1{font-size:clamp(2.4rem,6vw,4.4rem);color:var(--gold);text-shadow:.25rem .3rem 0 var(--ink)}
+  .pwrap p{font-size:1.2rem;color:var(--soft);margin:0}
+  .plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,20rem));gap:1.6rem;justify-content:center;width:100%;margin-top:2vh}
+  .pq{display:flex;flex-direction:column;align-items:center;gap:.5rem;background:#fff;color:var(--ink);text-decoration:none;border:.3rem solid var(--ink);box-shadow:0 .55rem 0 var(--ink);border-radius:1.4rem;padding:1.6rem 1.2rem;transition:transform .15s}
+  .pq:hover{transform:translateY(-.3rem) rotate(-1deg)}
+  .pq .i{font-size:3.6rem;line-height:1}
+  .pq b{font-size:1.6rem;font-weight:900}
+  .pq span{font-size:1rem;opacity:.75}
+  .back{margin-top:3vh;font-size:1.2rem}
+</style>
+</head>
+<body>
+<div class="pwrap">
+  <h1>🔒 האזור האישי</h1>
+  <p>חידונים ומשחקים אישיים על המשפחה שלנו</p>
+  <div class="plist">
+    <a class="pq" href="../hanukkah/"><span class="i">🕎</span><b>חידון האורים</b><span>טריוויה משפחתית של חנוכה</span></a>
+    <a class="pq" href="../aya/"><span class="i">🎂</span><b>החידון של איה</b><span>חידון יום ההולדת של איה</span></a>
+  </div>
+  <a class="btn ghost back" href="../">🏠 חזרה למשחקי המסיבה</a>
+</div>
+</body>
+</html>

@@ -20,12 +20,12 @@
   const S = {
     phase: "lobby", code: null, online: false, gen: 0, k: 0,
     players: st.get("players", {}),
-    set: Object.assign({ game: null, mode: "solo", teams: 2, holiday: "hanukkah", aud: "family", gs: {} }, st.get("set", {})),
+    set: Object.assign({ game: null, mode: "solo", teams: 2, holiday: "none", aud: "mixed", gs: {} }, st.get("setv") === 2 ? st.get("set", {}) : { game: (st.get("set", {}) || {}).game || null }),
     views: {}, inbox: null, bonus: {}, gained: {}, round: null
   };
   Object.values(S.players).forEach(p => { p.score = 0; p.online = false; });
   const conns = {};
-  const saveSet = () => st.set("set", S.set);
+  const saveSet = () => { st.set("set", S.set); st.set("setv", 2); };
 
   // ---------- רשת ----------
   let peer = null, idTries = 0;
@@ -157,8 +157,8 @@
   }
   // בוחר פריטים לפי החג והקהל, ולא חוזר על מה שהיה בערבים הקודמים
   function pick(list, n, key, opts) {
-    const h = S.set.holiday, adult = S.set.aud === "adults";
-    const fits = it => (adult ? !it.kids : !it.ad) && (!opts || !opts.filter || opts.filter(it));
+    const h = S.set.holiday, aud = S.set.aud;
+    const fits = it => (aud === "adults" ? !it.kids : aud === "family" ? !it.ad : !it.ad && !it.kids) && (!opts || !opts.filter || opts.filter(it));
     const isH = it => it.h && (Array.isArray(it.h) ? it.h.includes(h) : it.h === h);
     const ok = list.map((it, i) => Object.assign({ _i: i }, typeof it === "string" ? { w: it } : it)).filter(fits);
     const hol = ok.filter(isH), gen = ok.filter(it => !it.h);
@@ -323,7 +323,7 @@
       show: setView, scoreboard: (t, l) => scoreboard(t, l).then(() => guard(g)), name: pid => S.players[pid] ? S.players[pid].name : "", av: pid => S.players[pid] ? S.players[pid].av : "",
       player: pid => S.players[pid], skip: () => finishNow && finishNow(),
       teamOf: pid => { const sd = sides().find(s => s.key === sideOf(pid)); return sd; },
-      holiday: S.set.holiday, adults: S.set.aud === "adults"
+      holiday: S.set.holiday, adults: S.set.aud === "adults", aud: S.set.aud
     };
   }
   async function startGame() {
@@ -386,14 +386,9 @@
     } else who = '<div class="pgrid">' + ps.map(chip).join("") + "</div>";
     const g = games[S.set.game];
     app.innerHTML = '<div class="screen hub">' +
-      '<div class="hubmain"><div class="hubhead"><h1>משחקי המשפחה</h1><span class="hublinks"><a class="link" href="' + BASE + 'play/">📱 משחקים מהטלפון? לחצו כאן</a></span></div>' +
+      '<div class="hubmain"><div class="hubhead"><h1>משחקי המשפחה</h1><span class="hublinks"><a class="link" href="' + BASE + 'play/">📱 משחקים מהטלפון? לחצו כאן</a><a class="link plink" href="' + BASE + 'personal/">🔒 אזור אישי</a></span></div>' +
       '<div class="gpick">' + order.map(id => { const G = games[id]; return '<button type="button" class="gtile ' + (id === S.set.game ? "on" : "") + '" data-game="' + id + '"><span class="gi">' + G.icon + '</span><b>' + esc(G.title) + "</b><span>" + esc(G.short) + "</span></button>"; }).join("") + "</div>" +
-      '<div class="hubopts">' +
-      opt("mode", "איך משחקים", [["solo", "כל אחד לעצמו"], ["teams", "בקבוצות"]]) +
-      (teamMode() ? opt("teams", "כמה קבוצות", [[2, "2"], [3, "3"], [4, "4"]]) : "") +
-      opt("holiday", "החג", HOLIDAYS.map(h => [h[0], h[2] + " " + h[1]])) +
-      opt("aud", "מי משחק", [["family", "👨‍👩‍👧 משפחה עם ילדים"], ["adults", "🧑‍🤝‍🧑 מבוגרים"]]) + "</div>" +
-      '<div class="quizrow"><span class="seglab">חידונים</span><a class="qlink" href="' + BASE + 'hanukkah/">🕎 חידון האורים</a><a class="qlink" href="' + BASE + 'aya/">🎂 החידון של איה</a></div></div>' +
+      '<div class="hubset"><button type="button" class="btn ghost setbtn" id="setbtn">⚙️ הגדרות משחק</button><span class="setsum">' + setSummary() + '</span></div></div>' +
       '<div class="hubside"><div class="joinbox"><div class="qr" id="qr"></div><div class="how"><b>מצטרפים מהטלפון</b><span>סורקים, או נכנסים לאתר<br>ומקלידים את הקוד:</span>' +
       '<div class="code">' + (S.code ? esc(S.code) : "····") + '</div><span class="net ' + (S.online ? "" : "off") + '">' + (S.online ? "" : "מתחבר…") + "</span></div></div>" +
       '<div class="who"><h2>מי משחק? <span>' + (ps.length ? ps.length + " שחקנים" : "") + "</span></h2>" + who + "</div>" +
@@ -418,6 +413,31 @@
       delete S.players[pid]; savePlayers(); render();
     });
     document.getElementById("start").onclick = showRules;
+    document.getElementById("setbtn").onclick = openSettings;
+  }
+  const AUDS = [["mixed", "🙂 כולם ביחד"], ["family", "🧒 משפחה עם ילדים"], ["adults", "🍷 מבוגרים"]];
+  function setSummary() {
+    const h = HOLIDAYS.find(x => x[0] === S.set.holiday) || HOLIDAYS[0], a = AUDS.find(x => x[0] === S.set.aud) || AUDS[0];
+    return [teamMode() ? "👥 " + S.set.teams + " קבוצות" : "👤 כל אחד לעצמו", h[2] + " " + h[1], a[1]].map(t => "<i>" + esc(t) + "</i>").join("");
+  }
+  function openSettings() {
+    let m = document.getElementById("modal");
+    if (!m) { m = document.createElement("div"); m.className = "modal"; m.id = "modal"; document.body.appendChild(m); m.onclick = e => { if (e.target === m) m.remove(); }; }
+    m.innerHTML = '<div class="sheet setsheet"><h2>⚙️ הגדרות משחק</h2><div class="hubopts">' +
+      opt("mode", "איך משחקים", [["solo", "👤 כל אחד לעצמו"], ["teams", "👥 בקבוצות"]]) +
+      (teamMode() ? opt("teams", "כמה קבוצות", [[2, "2"], [3, "3"], [4, "4"]]) : "") +
+      opt("holiday", "נושא", HOLIDAYS.map(h => [h[0], h[2] + " " + h[1]])) +
+      opt("aud", "מי משחק", AUDS) + "</div>" +
+      '<p class="muted small">ברירת המחדל: כל אחד לעצמו, כללי בלי חג, ותוכן שמתאים לכולם. בכל משחק אפשר לשנות גם את הזמן במסך החוקים.</p>' +
+      '<div class="row2" style="justify-content:center"><button class="btn" id="setok">סגירה</button></div></div>';
+    m.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
+      const k = b.dataset.set; let v = b.dataset.v; if (k === "teams") v = Number(v);
+      S.set[k] = v; saveSet(); SFX.tap();
+      if (k === "teams" || (k === "mode" && v === "teams")) players().forEach(p => { if (p.team == null || p.team >= S.set.teams) p.team = smallestTeam(p.pid); });
+      if (k === "teams") shuffleTeams();
+      render(); pushAll(); openSettings();
+    });
+    m.querySelector("#setok").onclick = () => m.remove();
   }
   function drawQR() {
     const box = document.getElementById("qr"); if (!box || !S.code) return;

@@ -413,13 +413,13 @@
 
   FG.mountSoundUI({ music: true });
   (function () { // חזרה לאתר הראשי (כל המשחקים) מכל מסך
-    const b = document.createElement("button"); b.type = "button"; b.className = "homebtn"; b.textContent = "🏠 למסך הבית";
+    const b = document.createElement("button"); b.type = "button"; b.className = "homebtn"; b.textContent = "🔒 לאזור האישי";
     b.onclick = () => {
-      if (S.phase === "lobby") { location.href = "../"; return; }
+      if (S.phase === "lobby") { location.href = "../personal/"; return; }
       if (document.getElementById("modal")) return;
       const m = modal();
-      m.innerHTML = '<div class="sheet" style="width:auto;text-align:center"><h2>לחזור למסך הבית?</h2><p>החידון ייעצר וחוזרים למסך הבית של האתר.</p><div class="row2" style="justify-content:center"><button class="btn" id="y">כן, למסך הבית</button><button class="btn ghost" id="n">ממשיכים</button></div></div>';
-      m.querySelector("#y").onclick = () => { location.href = "../"; }; m.querySelector("#n").onclick = () => m.remove();
+      m.innerHTML = '<div class="sheet" style="width:auto;text-align:center"><h2>לצאת מהחידון?</h2><p>החידון ייעצר וחוזרים לאזור האישי.</p><div class="row2" style="justify-content:center"><button class="btn" id="y">כן, לצאת</button><button class="btn ghost" id="n">ממשיכים</button></div></div>';
+      m.querySelector("#y").onclick = () => { location.href = "../personal/"; }; m.querySelector("#n").onclick = () => m.remove();
     };
     (document.querySelector(".soundui") || document.body).appendChild(b);
   })();

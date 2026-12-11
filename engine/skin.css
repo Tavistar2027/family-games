@@ -1,7 +1,7 @@
 /* ===== עיצוב "מסיבה" בוגר: צבעים חזקים, פונט עבה, מסגרות כהות וצללים חדים ===== */
 :root{
-  --ink:#170f33; --night:#2a1a66; --night2:#5332d0; --card:#ffffff; --cardink:#170f33;
-  --gold:#ffd23f; --cream:#ffffff; --soft:#d4ccff; --line:rgba(255,255,255,.25);
+  --ink:#1c0b1e; --night:#2e0f2f; --night2:#5c1f55; --card:#ffffff; --cardink:#170f33;
+  --gold:#ffd23f; --cream:#ffffff; --soft:#e6cde3; --line:rgba(255,255,255,.25);
   --a0:#4d7cfe; --a1:#ff9f1c; --a2:#12c2a6; --a3:#ff4f8b; --good:#1fc46b; --bad:#ff4d6d;
   --display:"Rubik","Arial Hebrew",Arial,sans-serif;
 }
@@ -64,7 +64,7 @@ html.phone .phomebtn{background:var(--ink);border:.18rem solid rgba(255,255,255,
 .wax::after{display:none}
 .rulecard{padding-block:2.4vh 2.6vh;gap:1.4vh}
 .rulecard .ricon{font-size:5rem;line-height:1}
-.rulecard h1,.ricon+h1{color:var(--night2)}
+.rulecard h1,.ricon+h1{color:#7a2a6e}
 .rulecard ol b{color:var(--a3)}
 .rulecard .seglab{color:#5b5378;font-weight:700}
 html.phone body{background-size:150px 150px,100% 100%}
@@ -72,3 +72,21 @@ html.phone body{background-size:150px 150px,100% 100%}
 .bkcard .bkt{font-size:2.3rem}
 .bkq.small{font-size:2.8rem}
 .bkcard.win{background:var(--gold);border-color:var(--ink)!important;box-shadow:0 .55rem 0 var(--ink),0 0 0 .5rem rgba(255,255,255,.35)!important}
+
+/* מסך הבית: כפתור הגדרות במקום שורות האפשרויות */
+.hubset{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.hubset .setbtn{font-size:1.3rem}
+.setsum{display:flex;gap:.5rem;flex-wrap:wrap}
+.setsum i{font-style:normal;background:rgba(255,255,255,.12);border:.15rem solid rgba(255,255,255,.3);border-radius:999px;padding:.25rem .9rem;font-size:1.1rem}
+.setsheet{width:min(60rem,92vw);text-align:center}
+.setsheet .hubopts{gap:1.6vh;margin:2vh 0;align-items:center}
+.setsheet .seg{justify-content:center}
+.setsheet .seglab{color:#5b4a5a;font-weight:800;min-width:8rem}
+.setsheet .seg button{background:#f6eef5;border-color:#e3cfe0;color:var(--ink);font-size:1.25rem}
+.setsheet .seg button.on{background:var(--gold);border-color:var(--ink)}
+.hublinks{display:flex;gap:1.2rem;align-items:center}
+.hublinks .plink{opacity:.8}
+.bkq{background:#1c0b1e}
+.hubhead h1{white-space:nowrap}
+.hublinks{flex-direction:column;align-items:flex-end;gap:.4rem}
+.hublinks a{white-space:nowrap;font-size:1.1rem}
