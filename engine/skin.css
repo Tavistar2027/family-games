@@ -221,3 +221,25 @@ html.phone body{background-size:150px 150px,100% 100%}
 .hub3 .gsel b{font-size:1.15rem}.hub3 .gsel span{font-size:.9rem}
 .hub3 .gobar .btn.big{font-size:1.2rem;padding:.35rem 1.3rem;border-width:.18rem;box-shadow:0 .25rem 0 var(--ink)}
 .hub3 .gobar .setbtn{font-size:1.1rem;padding:.2rem .5rem}
+
+/* ===== ❓ מה זה? + 🔐 פענוח ===== */
+.wiscreen .wiwrap,.emscreen .emwrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center}
+.wiq{font-family:var(--display);font-weight:900;font-size:3rem;color:var(--gold)}
+.wiblanks{font-family:var(--display);font-weight:900;font-size:3.4rem;color:#fff;letter-spacing:.12em;direction:rtl}
+.wianswer{background:var(--gold);color:var(--ink);font-weight:900;font-size:4.4rem;padding:.6rem 2.4rem;border-radius:1.4rem;border:.3rem solid var(--ink);box-shadow:0 .55rem 0 var(--ink);animation:pop .4s both}
+.wiclues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.1vh;width:min(46rem,80vw)}
+.wiclues li{display:flex;align-items:center;gap:1rem;min-height:3.6rem;padding:.5rem 1rem;border-radius:1rem;background:rgba(255,255,255,.08);border:.2rem dashed rgba(255,255,255,.25);color:#fff;font-size:2rem;font-weight:700;text-align:right}
+.wiclues li.on{background:var(--card);color:var(--cardink);border:.3rem solid var(--ink);box-shadow:0 .4rem 0 var(--ink);animation:pop .35s both}
+.wipts{flex:none;min-width:4.6rem;text-align:center;font-weight:900;font-size:1.3rem;padding:.2rem .5rem;border-radius:.7rem;background:var(--night2);color:var(--gold)}
+.wiclues li.on .wipts{background:var(--gold);color:var(--ink)}
+.emcat{font-weight:900;font-size:1.5rem;padding:.25rem 1.1rem;border-radius:2rem;background:var(--night2);color:var(--gold)}
+.emq{font-size:8rem;line-height:1.1;letter-spacing:.15em;direction:rtl;animation:pop .5s both}
+.emopts{display:grid;grid-template-columns:1fr 1fr;gap:1.2vh 1.4vw;width:min(56rem,86vw)}
+.emopt{position:relative;display:flex;align-items:center;gap:.8rem;background:var(--card);color:var(--cardink);font-weight:800;font-size:2rem;padding:.8rem 1.1rem;border-radius:1.1rem;border:.3rem solid var(--ink);box-shadow:0 .45rem 0 var(--ink);text-align:right}
+.emopt .dn{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font-weight:900}
+.emopt.win{background:var(--good);color:#fff}
+.emopt.dim{opacity:.45}
+.emopt .dvotes{margin-inline-start:auto;font-size:1.6rem}
+.logo.mz{line-height:0;text-shadow:none}
+.logo.mz .mzlogo{height:4.2rem;width:auto;display:block;direction:ltr;overflow:visible}
+.logo.mz .mzdot{animation:bob 1.6s ease-in-out infinite alternate}

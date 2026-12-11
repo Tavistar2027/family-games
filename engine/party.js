@@ -134,7 +134,7 @@
   function viewFor(pid) {
     const p = S.players[pid] || {};
     const sk = sideOf(pid), sd = sides().find(s => s.key === sk);
-    const head = { name: p.name, av: p.av, game: S.set.game && games[S.set.game] ? games[S.set.game].title : "זיק",
+    const head = { name: p.name, av: p.av, game: S.set.game && games[S.set.game] ? games[S.set.game].title : "MAZE",
       side: teamMode() && sd ? { n: sd.name, c: sd.color } : null, score: sd ? sideScore(sd) : 0 };
     let v = S.views[pid] || S.views["*"] || { v: "wait", k: "lobby", emoji: p.av, title: "נכנסת, " + (p.name || "") + "!", sub: "מחכים שכולם יצטרפו. מסתכלים על הטלוויזיה 📺" };
     v = Object.assign({}, v);
@@ -388,7 +388,7 @@
     const g = games[S.set.game];
     const GC = { pingpong: "#ff7a59", together: "#13b9a0", oneline: "#4d7cfe", halfhalf: "#ff4f8b", whowrote: "#8b5cf6", dictionary: "#f59e0b", closest: "#ef4444", blanks: "#22b35e" };
     app.innerHTML = '<div class="screen hub3">' +
-      '<header class="hhead"><h1 class="logo">זיק<span class="spark">✦</span></h1>' +
+      '<header class="hhead"><h1 class="logo mz" title="MAZE · מה זה?"><svg class="mzlogo" viewBox="-30 -40 490 190" role="img" aria-label="MAZE"><defs><g id="mzL" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 125V0H37V62H63V0H100V125"/><path d="M130 125V0H220V125M130 66H220"/><path d="M250 0H340V62H250V125H340"/><path d="M460 0H370V125H460M370 62H440"/></g></defs><g transform="scale(.82)"><use href="#mzL" stroke="#1c0b1e" stroke-width="34" transform="translate(0,9)"/><use href="#mzL" stroke="#1c0b1e" stroke-width="34"/><use href="#mzL" stroke="#ffd23f" stroke-width="18"/><use href="#mzL" stroke="#1c0b1e" stroke-width="3" stroke-dasharray="2 12" opacity=".55"/><circle class="mzdot" cx="0" cy="125" r="15" fill="#ff4f8b" stroke="#1c0b1e" stroke-width="6"/><g transform="translate(490,40)"><circle r="30" fill="#fff" stroke="#1c0b1e" stroke-width="7"/><text y="15" text-anchor="middle" font-weight="900" font-size="44" fill="#1c0b1e" font-family="Rubik">?</text></g></g></svg></h1>' +
       '<button type="button" class="joinchip" id="joinchip" title="להגדלת הקוד"><span class="qr" id="qr"></span><span class="jc"><small>הצטרפות מהטלפון</small><b>' + (S.code ? esc(S.code) : "····") + "</b></span></button>" +
       '<div class="avrow">' + (ps.length ? ps.map(p => '<span class="avb' + (p.online ? "" : " off") + '"' + (teamMode() ? ' data-move="' + esc(p.pid) + '" style="--tc:' + TEAMS[p.team || 0].c + '"' : "") + ' title="' + esc(p.name) + '">' + esc(p.av) + "<i>" + esc(p.name) + "</i></span>").join("") : '<span class="avwait">מחכים לשחקנים…</span>') + "</div>" +
       '<a class="plink" href="' + BASE + 'personal/">🔒</a><span class="topspace"></span></header>' +
