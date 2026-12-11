@@ -379,21 +379,20 @@
     const chip = p => '<div class="pchip ' + (p.online ? "" : "off") + (shownChips.has(p.pid) ? "" : " new") + '" ' + (teamMode() ? 'data-move="' + esc(p.pid) + '" title="לחיצה מעבירה קבוצה"' : "") + '><span class="av">' + esc(p.av) + '</span><span class="nm">' + esc(p.name) + "</span>" +
       '<button class="x" data-kick="' + esc(p.pid) + '" aria-label="הסרת ' + esc(p.name) + '">✕</button></div>';
     let who;
-    if (!ps.length) who = '<div class="empty">כאן יופיעו השחקנים 👋<br>כל אחד סורק את הקוד בטלפון</div>';
+    if (!ps.length) who = '<div class="empty">מחכים לשחקנים 👋</div>';
     else if (teamMode()) {
       who = '<div class="teamcols" style="--n:' + S.set.teams + '">' + TEAMS.slice(0, S.set.teams).map((t, i) =>
         '<div class="teamcol" style="--tc:' + t.c + '"><h3>' + t.e + " " + t.n + '</h3><div class="tlist">' + ps.filter(p => p.team === i).map(chip).join("") + "</div></div>").join("") + "</div>" +
         '<div class="muted small">לחיצה על שחקן מעבירה אותו לקבוצה הבאה · <button class="link" id="shuf">🔀 ערבוב קבוצות</button></div>';
     } else who = '<div class="pgrid">' + ps.map(chip).join("") + "</div>";
     const g = games[S.set.game];
-    app.innerHTML = '<div class="screen hub">' +
-      '<div class="hubmain"><div class="hubhead"><h1>זיק<span class="spark">✦</span></h1><span class="hublinks"><a class="link" href="' + BASE + 'play/">📱 משחקים מהטלפון? לחצו כאן</a><a class="link plink" href="' + BASE + 'personal/">🔒 אזור אישי</a></span></div>' +
-      '<div class="gpick">' + order.map(id => { const G = games[id]; return '<button type="button" class="gtile ' + (id === S.set.game ? "on" : "") + '" data-game="' + id + '"><span class="gi">' + G.icon + '</span><b>' + esc(G.title) + "</b><span>" + esc(G.short) + "</span></button>"; }).join("") + "</div>" +
-      '<div class="hubset"><button type="button" class="btn ghost setbtn" id="setbtn">⚙️ הגדרות משחק</button></div></div>' +
-      '<div class="hubside"><div class="joinbox"><div class="qr" id="qr"></div><div class="how"><b>מצטרפים מהטלפון</b><span>סורקים, או נכנסים לאתר<br>ומקלידים את הקוד:</span>' +
+    app.innerHTML = '<div class="screen hub2">' +
+      '<header class="hhead"><h1 class="logo">זיק<span class="spark">✦</span></h1><nav class="hnav"><a href="' + BASE + 'personal/">🔒 אזור אישי</a></nav><span class="topspace"></span></header>' +
+      '<section class="gpanel"><div class="gpick">' + order.map(id => { const G = games[id]; return '<button type="button" class="gtile ' + (id === S.set.game ? "on" : "") + '" data-game="' + id + '"><span class="gi">' + G.icon + '</span><b>' + esc(G.title) + "</b></button>"; }).join("") + "</div>" +
+      '<div class="gobar"><div class="gsel"><b>' + g.icon + " " + esc(g.title) + "</b><span>" + esc(g.short) + '</span></div><button type="button" class="btn ghost setbtn" id="setbtn" title="הגדרות משחק">⚙️ הגדרות</button><button class="btn big" id="start" ' + (ps.length ? "" : "disabled") + ">מתחילים!</button></div></section>" +
+      '<section class="rpanel"><div class="joinbox"><div class="qr" id="qr"></div><div class="how"><span>נכנסים מהטלפון עם הקוד</span>' +
       '<div class="code">' + (S.code ? esc(S.code) : "····") + '</div><span class="net ' + (S.online ? "" : "off") + '">' + (S.online ? "" : "מתחבר…") + "</span></div></div>" +
-      '<div class="who"><h2>מי משחק? <span>' + (ps.length ? ps.length + " שחקנים" : "") + "</span></h2>" + who + "</div>" +
-      '<div class="lobbybtns"><button class="btn big" id="start" ' + (ps.length ? "" : "disabled") + ">" + g.icon + " מתחילים!</button></div></div></div>";
+      '<div class="who"><h2>משתתפים <span>' + (ps.length || "") + "</span></h2>" + who + "</div></section></div>";
     ps.forEach(p => shownChips.add(p.pid));
     drawQR();
     app.querySelectorAll("[data-game]").forEach(b => b.onclick = () => { S.set.game = b.dataset.game; saveSet(); SFX.tap(); render(); });

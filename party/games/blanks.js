@@ -398,7 +398,7 @@
         const label = "סיבוב " + (r + 1) + " מתוך " + prompts.length;
 
         // ----- שלב 1: בוחרים קלף -----
-        c.tv(c.top(label) + '<div class="tgprompt"><div class="tgmode" style="--mc:#8a5cd6">🃏 משלימים את המשפט</div><div class="bkq">' + blankHTML(P, esc) + "</div>" +
+        c.tv(c.top(label) + '<div class="tgprompt"><div class="tgmode" style="--mc:#8a5cd6">🃏 בוחרים קלף</div><div class="bkq">' + blankHTML(P, esc) + "</div>" +
           (judge ? '<div class="bkjudge">👑 השופט/ת: <b>' + esc(c.av(judge)) + " " + esc(c.name(judge)) + "</b></div>" : "") + "</div>" +
           '<div class="tgwho" id="tgwho">' + players.map(pid => '<span class="pchip" data-p="' + esc(pid) + '"><span class="av">' + esc(c.av(pid)) + '</span><span class="nm">' + esc(c.name(pid)) + "</span></span>").join("") + "</div>" + c.timerRow(), "tgscreen");
         c.SFX.open();
