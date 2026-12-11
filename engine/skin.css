@@ -207,3 +207,17 @@ html.phone body{background-size:150px 150px,100% 100%}
 .gcard2 b{text-shadow:none;color:var(--ink)}
 .gcard2 .gi{filter:none}
 .gcard2.on{background:var(--gold);box-shadow:0 .55rem 0 var(--ink)}
+/* v7: אפשרות A שבחרה: תפריט רשימה, מלבנים קצרים, תוכן במרכז */
+.gcenter{gap:1.2rem}
+.hub3 .gcards{grid-template-columns:repeat(2,14rem);grid-auto-rows:3.4rem;gap:.7rem 1rem}
+.gcard2{flex-direction:row;justify-content:center;gap:.7rem;padding:0 1rem;border-radius:.9rem;border-width:.18rem;box-shadow:0 .25rem 0 var(--ink)}
+.gcard2 .gi{font-size:1.7rem}
+.gcard2 b{font-size:1.15rem}
+.gcard2:hover{transform:translateY(-.15rem)}
+.gcard2:hover .gi{transform:none}
+.gcard2.on{transform:none;box-shadow:0 .25rem 0 var(--ink)}
+.gcard2.on .gi{animation:none}
+.hub3 .gobar{width:29rem;padding:.5rem .6rem;border-width:.18rem;box-shadow:0 .25rem 0 var(--ink)}
+.hub3 .gsel b{font-size:1.15rem}.hub3 .gsel span{font-size:.9rem}
+.hub3 .gobar .btn.big{font-size:1.2rem;padding:.35rem 1.3rem;border-width:.18rem;box-shadow:0 .25rem 0 var(--ink)}
+.hub3 .gobar .setbtn{font-size:1.1rem;padding:.2rem .5rem}
