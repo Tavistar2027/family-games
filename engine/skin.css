@@ -145,3 +145,35 @@ html.phone body{background-size:150px 150px,100% 100%}
 .hnav{margin-inline-start:0}
 .rules .navrow{justify-content:center;gap:1.4rem;align-items:center}
 .rules .navrow .btn.big{order:-1}
+
+/* ===== מסך הבית v4: המשחקים הם הכוכבים ===== */
+.hub3{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:2.6vh;padding-block:2.4vh 3vh}
+.hub3 .hhead{display:flex;align-items:center;gap:1.4rem;min-height:5.5rem}
+.joinchip{display:flex;align-items:center;gap:.8rem;background:#fff;color:var(--ink);border:.25rem solid var(--ink);box-shadow:0 .35rem 0 var(--ink);border-radius:1.2rem;padding:.4rem .9rem .4rem .5rem;cursor:pointer}
+.joinchip .qr{width:4.4rem;height:4.4rem;display:block}
+.joinchip .jc{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.joinchip small{font-size:.95rem;color:#6b5a69;font-weight:700}
+.joinchip b{font-size:2.4rem;font-weight:900;letter-spacing:.06em;direction:ltr}
+.avrow{display:flex;gap:.5rem;flex:1;align-items:center;flex-wrap:wrap;min-width:0}
+.avb{position:relative;display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:50%;background:#fff;border:.22rem solid var(--tc,var(--ink));font-size:2rem;box-shadow:0 .25rem 0 var(--ink);animation:pop .4s;cursor:default}
+.avb[data-move]{cursor:pointer}
+.avb.off{opacity:.4}
+.avb i{position:absolute;bottom:-1.3rem;font-style:normal;font-size:.85rem;font-weight:700;color:#fff;white-space:nowrap;max-width:5rem;overflow:hidden;text-overflow:ellipsis}
+.avwait{color:var(--soft);font-size:1.2rem}
+.plink{font-size:1.4rem;text-decoration:none;opacity:.6;padding:.3rem}
+.plink:hover{opacity:1}
+.gcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:2rem;min-height:0}
+.gcard2{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:var(--gc);color:#fff;border:.3rem solid var(--ink);border-radius:1.8rem;box-shadow:0 .6rem 0 var(--ink);overflow:hidden;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.gcard2::before{content:"";position:absolute;inset:auto -20% -45% auto;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14)}
+.gcard2 .gi{font-size:5.4rem;line-height:1;filter:drop-shadow(0 .3rem 0 rgba(0,0,0,.25));transition:transform .2s}
+.gcard2 b{font-size:2.3rem;font-weight:900;text-shadow:0 .2rem 0 rgba(0,0,0,.25)}
+.gcard2:hover{transform:translateY(-.4rem)}
+.gcard2:hover .gi{transform:rotate(-8deg) scale(1.08)}
+.gcard2.on{transform:translateY(-.5rem) scale(1.03);box-shadow:0 .9rem 0 var(--ink),0 0 0 .5rem #fff}
+.gcard2.on .gi{animation:bob 1.2s ease-in-out infinite alternate}
+.hub3 .gobar{margin:0}
+.hub3 .gobar .setbtn{font-size:1.8rem;padding:.4rem .9rem}
+.joinsheet{width:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.joinsheet .bigqr{width:min(50vh,26rem);aspect-ratio:1}
+.joinsheet p{margin:0;font-size:1.3rem}
+.joinsheet .code{font-size:5rem;color:var(--ink)}

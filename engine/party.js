@@ -386,13 +386,15 @@
         '<div class="muted small">לחיצה על שחקן מעבירה אותו לקבוצה הבאה · <button class="link" id="shuf">🔀 ערבוב קבוצות</button></div>';
     } else who = '<div class="pgrid">' + ps.map(chip).join("") + "</div>";
     const g = games[S.set.game];
-    app.innerHTML = '<div class="screen hub2">' +
-      '<header class="hhead"><h1 class="logo">זיק<span class="spark">✦</span></h1><nav class="hnav"><a href="' + BASE + 'personal/">🔒 אזור אישי</a></nav><span class="topspace"></span></header>' +
-      '<section class="gpanel"><div class="gpick">' + order.map(id => { const G = games[id]; return '<button type="button" class="gtile ' + (id === S.set.game ? "on" : "") + '" data-game="' + id + '"><span class="gi">' + G.icon + '</span><b>' + esc(G.title) + "</b></button>"; }).join("") + "</div>" +
-      '<div class="gobar"><div class="gsel"><b>' + g.icon + " " + esc(g.title) + "</b><span>" + esc(g.short) + '</span></div><button type="button" class="btn ghost setbtn" id="setbtn" title="הגדרות משחק">⚙️ הגדרות</button><button class="btn big" id="start" ' + (ps.length ? "" : "disabled") + ">מתחילים!</button></div></section>" +
-      '<section class="rpanel"><div class="joinbox"><div class="qr" id="qr"></div><div class="how"><span>נכנסים מהטלפון עם הקוד</span>' +
-      '<div class="code">' + (S.code ? esc(S.code) : "····") + '</div><span class="net ' + (S.online ? "" : "off") + '">' + (S.online ? "" : "מתחבר…") + "</span></div></div>" +
-      '<div class="who"><h2>משתתפים <span>' + (ps.length || "") + "</span></h2>" + who + "</div></section></div>";
+    const GC = { pingpong: "#ff7a59", together: "#13b9a0", oneline: "#4d7cfe", halfhalf: "#ff4f8b", whowrote: "#8b5cf6", dictionary: "#f59e0b", closest: "#ef4444", blanks: "#22b35e" };
+    app.innerHTML = '<div class="screen hub3">' +
+      '<header class="hhead"><h1 class="logo">זיק<span class="spark">✦</span></h1>' +
+      '<button type="button" class="joinchip" id="joinchip" title="להגדלת הקוד"><span class="qr" id="qr"></span><span class="jc"><small>הצטרפות מהטלפון</small><b>' + (S.code ? esc(S.code) : "····") + "</b></span></button>" +
+      '<div class="avrow">' + (ps.length ? ps.map(p => '<span class="avb' + (p.online ? "" : " off") + '"' + (teamMode() ? ' data-move="' + esc(p.pid) + '" style="--tc:' + TEAMS[p.team || 0].c + '"' : "") + ' title="' + esc(p.name) + '">' + esc(p.av) + "<i>" + esc(p.name) + "</i></span>").join("") : '<span class="avwait">מחכים לשחקנים…</span>') + "</div>" +
+      '<a class="plink" href="' + BASE + 'personal/">🔒</a><span class="topspace"></span></header>' +
+      '<section class="gcards">' + order.map(id => { const G = games[id]; return '<button type="button" class="gcard2 ' + (id === S.set.game ? "on" : "") + '" style="--gc:' + (GC[id] || "#8b5cf6") + '" data-game="' + id + '"><span class="gi">' + G.icon + '</span><b>' + esc(G.title) + "</b></button>"; }).join("") + "</section>" +
+      '<div class="gobar"><div class="gsel"><b>' + g.icon + " " + esc(g.title) + "</b><span>" + esc(g.short) + '</span></div><button type="button" class="btn ghost setbtn" id="setbtn" title="הגדרות משחק">⚙️</button><button class="btn big" id="start" ' + (ps.length ? "" : "disabled") + ">" + (ps.length ? "מתחילים!" : "מחכים לשחקנים") + "</button></div></div>";
+    document.getElementById("joinchip").onclick = showJoin;
     ps.forEach(p => shownChips.add(p.pid));
     drawQR();
     app.querySelectorAll("[data-game]").forEach(b => b.onclick = () => { S.set.game = b.dataset.game; saveSet(); SFX.tap(); render(); });
@@ -446,6 +448,12 @@
     });
     m.querySelectorAll("[data-gs]").forEach(b => b.onclick = () => { const v = b.dataset.v; gs[b.dataset.gs] = isNaN(Number(v)) ? v : Number(v); saveSet(); SFX.tap(); openSettings(); });
     m.querySelector("#setok").onclick = () => m.remove();
+  }
+  function showJoin() {
+    const m = document.createElement("div"); m.className = "modal"; m.id = "modal";
+    m.innerHTML = '<div class="sheet joinsheet"><h2>מצטרפים מהטלפון 📱</h2><div class="bigqr" id="bigqr"></div><p>סורקים, או נכנסים לאתר ומקלידים את הקוד</p><div class="code">' + esc(S.code || "") + '</div><button class="btn" id="jok">סגירה</button></div>';
+    document.body.appendChild(m); m.onclick = e => { if (e.target === m) m.remove(); }; m.querySelector("#jok").onclick = () => m.remove();
+    try { const q = qrcode(0, "M"); q.addData(joinUrl()); q.make(); m.querySelector("#bigqr").innerHTML = q.createSvgTag({ scalable: true, margin: 0 }); } catch (e) {}
   }
   function drawQR() {
     const box = document.getElementById("qr"); if (!box || !S.code) return;
