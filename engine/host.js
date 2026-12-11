@@ -169,9 +169,9 @@
       const el = document.getElementById("secs"), wax = document.getElementById("wax");
       if (el) el.textContent = sec;
       if (wax) { wax.style.width = (100 * Math.max(0, left) / S.duration) + "%"; wax.classList.toggle("hurry", sec <= 5); }
-      if (sec !== lastSec && sec > 0) { sec <= 5 ? SFX.tock() : SFX.tick(); }
+      if (sec !== lastSec && sec > 0) { sec <= 5 ? SFX.tock() : SFX.tick(); } Music.hurry(sec <= 5 && left > 0);
       lastSec = sec;
-      if (left <= 0) { SFX.timeup(); reveal(); }
+      if (left <= 0) { Music.hurry(false); SFX.timeup(); reveal(); }
     }, 100);
   }
   function points(a) {

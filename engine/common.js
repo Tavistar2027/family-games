@@ -69,9 +69,42 @@
     note(f, t, 0.06, "square", g * 0.35); note(f * 0.5, t, 0.09, "sine", g);
   }
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  let noiseBuf = null;
+  function noise(t, dur, g, hp, bus) { // רעש מסונן: היי-האט / מצילה
+    const a = audio(); if (!a) return;
+    if (!noiseBuf) { noiseBuf = a.createBuffer(1, a.sampleRate * 1, a.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), gn = a.createGain();
+    src.buffer = noiseBuf; f.type = "highpass"; f.frequency.value = hp || 7000;
+    gn.gain.setValueAtTime(g, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f).connect(gn).connect(bus || musicBus); src.start(t); src.stop(t + dur + 0.02);
+  }
+  function kick(t, g, bus) { // תוף בס
+    const a = audio(); if (!a) return;
+    const o = a.createOscillator(), gn = a.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.18);
+    gn.gain.setValueAtTime(g, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+    o.connect(gn).connect(bus || musicBus); o.start(t); o.stop(t + 0.4);
+  }
+  function tom(t, f, g, bus) {
+    const a = audio(); if (!a) return;
+    const o = a.createOscillator(), gn = a.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.6, t + 0.2);
+    gn.gain.setValueAtTime(g, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+    o.connect(gn).connect(bus || musicBus); o.start(t); o.stop(t + 0.3);
+  }
+  function pad(ms, t, dur, g) { // מיתרים כהים: מסור מסונן
+    const a = audio(); if (!a) return;
+    const f = a.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 900;
+    const gn = a.createGain(); gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(g, t + 0.6); gn.gain.setValueAtTime(g, t + dur - 0.5); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    f.connect(gn).connect(musicBus);
+    ms.forEach(m => { [-6, 6].forEach(dt => { const o = a.createOscillator(); o.type = "sawtooth"; o.frequency.value = mtof(m); o.detune.value = dt; o.connect(f); o.start(t); o.stop(t + dur + 0.05); }); });
+  }
 
   // מנגינות רקע מקוריות. בוחרים מהתפריט שבפינה.
   const TRACKS = {
+    tension: { name: "⏱️ מתח של שעשועון", beat: 0.125, fn: "tension" },
+    heart:   { name: "💓 דופק לב", beat: 0.125, fn: "heart" },
+    show:    { name: "🎺 שעשועון אנרגטי", beat: 0.125, fn: "show" },
     calm:   { name: "צלילים רגועים", pads: true, beat: 0.8 },
     bells:  { name: "פעמונים מנצנצים", bells: true, beat: 0.6 },
     waltz:  { name: "ואלס עדין", beat: 0.5, bpb: 3, oct: 12, len: 1.2, type: "sine", g: 0.08,
@@ -85,14 +118,41 @@
   Object.values(TRACKS).forEach(t => { if (!t.mel) return; t.at = {}; let b = 0; t.mel.forEach(([m, d]) => { t.at[b] = m; b += d; }); });
   const PADS = [[60,64,67],[57,60,64],[53,57,60],[55,59,62]];
   const PENT = [72,74,76,79,81,84,86,88];
-  let track = sst.get("track", "waltz"); if (!TRACKS[track] && track !== "off") track = "waltz";
-  let musicOn = false, mTimer = null, mNext = 0, mBeat = 0;
+  let track = sst.get("track2", "tension"); if (!TRACKS[track] && track !== "off") track = "tension";
+  let musicOn = false, mTimer = null, mNext = 0, mBeat = 0, hurry = false;
+  // שלושה קטעי מתח מקוריים (16 צעדים בתיבה, 120 BPM)
+  const TEN_BASS = [45, 45, 41, 43]; // לה מינור: לה, לה, פה, סול
+  const TEN_ARP = [69, 72, 76, 72, 69, 72, 77, 72];
+  function stepFn(T, i, t) {
+    const s16 = i % 16, bar = Math.floor(i / 16), root = TEN_BASS[bar % 4];
+    if (T.fn === "tension") {
+      if (s16 % 2 === 0) note(mtof(root), t, 0.2, "sawtooth", 0.05, musicBus, 0.005);          // בס פועם
+      if (s16 % 4 === 2) noise(t, 0.05, 0.05);                                                   // היי-האט
+      if (s16 === 0 || s16 === 8) kick(t, 0.32);
+      if (s16 === 0 && bar % 2 === 0) pad([root + 12, root + 15, root + 19], t, 3.9, 0.022);
+      if (s16 % 2 === 1) note(mtof(TEN_ARP[(i >> 1) % 8] + (bar % 4 === 2 ? -4 : 0)), t, 0.18, "triangle", 0.03, musicBus, 0.005);
+    } else if (T.fn === "heart") {
+      if (s16 === 0) kick(t, 0.4); if (s16 === 3) kick(t, 0.26);                                 // דום-דום
+      if (s16 === 0 && bar % 4 === 0) pad([root, root + 7, root + 12], t, 7.9, 0.02);
+      if (s16 % 4 === 0) note(mtof(88 + (bar % 2)), t, 0.09, "sine", 0.012, musicBus, 0.002);   // טיק גבוה
+      if (s16 === 8 && bar % 2 === 1) note(mtof(root + 25), t, 1.4, "sine", 0.03, musicBus, 0.2);
+    } else if (T.fn === "show") {
+      if (s16 % 4 === 0) kick(t, 0.3);
+      if (s16 % 2 === 1) noise(t, 0.04, 0.04);
+      if (s16 === 4 || s16 === 12) noise(t, 0.12, 0.07, 1800);                                   // סנר
+      const ch = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [57, 60, 64]][bar % 4];
+      if (s16 === 0 || s16 === 3 || s16 === 6 || s16 === 10) ch.forEach(m => note(mtof(m + 12), t, 0.16, "sawtooth", 0.022, musicBus, 0.005)); // סטאבים
+      if (s16 % 2 === 0) note(mtof(ch[0] - 12 + (s16 % 8 === 6 ? 7 : 0)), t, 0.18, "triangle", 0.08, musicBus, 0.005);
+    }
+    if (hurry) { if (s16 % 2 === 0) tom(t, 110 + (s16 % 4) * 20, 0.16); if (s16 % 4 === 0) kick(t, 0.35); }   // תופים כשהזמן נגמר
+  }
   function musicStep() {
     const a = audio(); if (!a) return;
     const T = TRACKS[track]; if (!T) return;
     while (mNext < a.currentTime + 0.3) {
       const i = mBeat;
-      if (T.pads) {
+      if (T.fn) stepFn(T, i, mNext);
+      else if (T.pads) {
         if (i % 4 === 0) { const ch = PADS[(i / 4) % 4]; ch.forEach(m => note(mtof(m), mNext, 3.4, "triangle", 0.06, musicBus, 0.7)); note(mtof(ch[0] - 12), mNext, 3.4, "sine", 0.08, musicBus, 0.5); }
         if (i % 4 === 2 && Math.random() < .6) note(mtof(PENT[(Math.random() * PENT.length) | 0]), mNext, 1.8, "sine", 0.025, musicBus, 0.01);
       } else if (T.bells) {
@@ -115,7 +175,8 @@
       mTimer = setInterval(musicStep, 60); updateUI();
     },
     stop() { musicOn = false; clearInterval(mTimer); updateUI(); },
-    choose(t) { track = t; sst.set("track", t); Music.stop(); if (t !== "off") Music.start(); },
+    hurry(on) { hurry = !!on; },
+    choose(t) { track = t; sst.set("track2", t); Music.stop(); if (t !== "off") Music.start(); },
     level(x) { if (musicBus) musicBus.gain.setTargetAtTime(1 * x, ac.currentTime, 0.4); },
     get on() { return musicOn; }
   };
@@ -130,10 +191,15 @@
     tick() { knock(0, 1400, .12); },
     tock() { knock(0, 1900, .2); tone(950, .0, .12, "sine", .1); },
     timeup() { [196, 294, 392].forEach((f, i) => tone(f, i * .02, 1.4, "sine", .16)); },
-    reveal() { for (let i = 0; i < 8; i++) knock(i * .06, 600 + i * 60, .08); [523, 659, 784, 1047].forEach((f, i) => tone(f, .5 + i * .09, .45, "triangle", .17)); },
+    reveal() { for (let i = 0; i < 8; i++) knock(i * .06, 600 + i * 60, .08); [523, 659, 784, 1047].forEach((f, i) => tone(f, .5 + i * .09, .45, "triangle", .17)); SFX.sting(.45); },
     good() { [1319, 1568, 2093].forEach((f, i) => tone(f, i * .07, .3, "sine", .16)); },
     bad() { sweep(330, 200, 0, .45, "triangle", .14); },
-    drum() { for (let i = 0; i < 24; i++) knock(i * .1, 300 + (i % 2) * 40, .1 + i * .006); },
+    drum() { const a = audio(); if (!a) return; const t = a.currentTime; for (let i = 0; i < 20; i++) { tom(t + i * .1, 120 + (i % 2) * 30, .1 + i * .012, sfxBus); } SFX.sting(2.05); },
+    sting(at) { // אקורד דרמטי של חשיפה
+      const a = audio(); if (!a) return; const t = a.currentTime + (at || 0);
+      kick(t, .6, sfxBus); noise(t, 1.2, .12, 3000, sfxBus);
+      [45, 57, 60, 64, 69].forEach(m => { note(mtof(m), t, 1.6, "sawtooth", .03, sfxBus, .01); note(mtof(m), t, 1.6, "triangle", .05, sfxBus, .01); });
+    },
     pong(hi) { const f = hi ? 1180 : 880; tone(f, 0, .12, "sine", .28); tone(f * 1.5, 0, .05, "triangle", .1); },
     whoosh() { sweep(1400, 300, 0, .35, "sine", .08); },
     pop() { sweep(500, 1300, 0, .12, "sine", .18); },
@@ -165,7 +231,7 @@
       if (muted || vol === 0) hint.textContent = "🔇 המוזיקה מושתקת. לחצו כאן כדי להפעיל";
       const kick = e => {
         const a = audio(); if (!a) return;
-        if (e && e.target === hint) { muted = false; if (vol < 0.1) vol = 0.7; if (track === "off") { track = "waltz"; sst.set("track", track); const tk = ui.querySelector("#trk"); if (tk) tk.value = track; } applyVol(); updateUI(); }
+        if (e && e.target === hint) { muted = false; if (vol < 0.1) vol = 0.7; if (track === "off") { track = "tension"; sst.set("track2", track); const tk = ui.querySelector("#trk"); if (tk) tk.value = track; } applyVol(); updateUI(); }
         if (a.state === "suspended") a.resume();
         if (!musicOn && !muted && track !== "off") Music.start();
         if (musicOn || muted || track === "off") hint.remove();

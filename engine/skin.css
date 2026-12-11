@@ -90,3 +90,14 @@ html.phone body{background-size:150px 150px,100% 100%}
 .hubhead h1{white-space:nowrap}
 .hublinks{flex-direction:column;align-items:flex-end;gap:.4rem}
 .hublinks a{white-space:nowrap;font-size:1.1rem}
+
+/* זיק: כותרת, מסך פתיחה של משחק */
+.hubhead h1{font-size:5rem;letter-spacing:-.02em}
+.hubhead h1 .spark{display:inline-block;color:var(--a3);font-size:.55em;vertical-align:top;margin-inline-start:.2em;animation:bob 1.6s ease-in-out infinite alternate}
+.rulecard.intro{padding:5vh 6vw;gap:2vh;min-width:min(60rem,80vw)}
+.rulecard.intro .ricon{font-size:9rem}
+.rulecard.intro h1{font-size:6rem}
+.rulecard.intro .tagline{font-size:2.4rem;font-weight:700;margin:0;color:var(--ink);text-align:center;text-wrap:balance}
+.rules{align-content:center;justify-items:center}
+.navrow .row2{display:flex;gap:1rem}
+.setsheet .gsh{margin-top:1vh;font-size:1.8rem}

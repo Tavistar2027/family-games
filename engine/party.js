@@ -134,7 +134,7 @@
   function viewFor(pid) {
     const p = S.players[pid] || {};
     const sk = sideOf(pid), sd = sides().find(s => s.key === sk);
-    const head = { name: p.name, av: p.av, game: S.set.game && games[S.set.game] ? games[S.set.game].title : "ערב משחקים",
+    const head = { name: p.name, av: p.av, game: S.set.game && games[S.set.game] ? games[S.set.game].title : "זיק",
       side: teamMode() && sd ? { n: sd.name, c: sd.color } : null, score: sd ? sideScore(sd) : 0 };
     let v = S.views[pid] || S.views["*"] || { v: "wait", k: "lobby", emoji: p.av, title: "נכנסת, " + (p.name || "") + "!", sub: "מחכים שכולם יצטרפו. מסתכלים על הטלוויזיה 📺" };
     v = Object.assign({}, v);
@@ -198,7 +198,7 @@
       let done = false;
       const finish = () => {
         if (done) return; done = true;
-        clearInterval(timerId); S.inbox = null; S.collecting = null; finishNow = null;
+        clearInterval(timerId); Music.hurry(false); S.inbox = null; S.collecting = null; finishNow = null;
         if (g === S.gen) resolve(ans);
       };
       finishNow = finish;
@@ -223,6 +223,7 @@
         const el = document.getElementById("secs"), wax = document.getElementById("wax");
         if (el) el.textContent = sec;
         if (wax) { wax.style.width = (100 * Math.max(0, left) / ms) + "%"; wax.classList.toggle("hurry", sec <= 5); }
+        Music.hurry(sec <= 5 && left > 0);
         if (sec !== lastSec && sec > 0 && (o.ticks !== false || sec <= 5)) { sec <= 5 ? SFX.tock() : SFX.tick(); }
         if (sec === 0 && lastSec > 0) { SFX.timeup(); if (o.onTimeUp) o.onTimeUp(); }
         lastSec = sec;
@@ -240,7 +241,7 @@
       players().forEach(p => S.views[p.pid] = Object.assign({ k: key + p.pid }, o.view(p.pid), { key, endAt }));
       pushAll();
       let done = false;
-      const end = () => { if (done) return; done = true; clearInterval(timerId); S.onLive = null; S.inbox = null; finishNow = null; if (g === S.gen) resolve(); };
+      const end = () => { if (done) return; done = true; clearInterval(timerId); Music.hurry(false); S.onLive = null; S.inbox = null; finishNow = null; if (g === S.gen) resolve(); };
       finishNow = end;
       S.onLive = (pid, d) => { if (d.key === key && o.onLive) o.onLive(pid, d.val, end); };
       S.inbox = (pid, d) => { if (d.key === key && o.onLive) o.onLive(pid, d.val, end, true); };
@@ -356,7 +357,7 @@
     document.getElementById("lobby").onclick = backToLobby;
   }
   function backToLobby() {
-    S.gen++; clearInterval(timerId); S.inbox = null; S.collecting = null;
+    S.gen++; clearInterval(timerId); Music.hurry(false); S.inbox = null; S.collecting = null;
     S.phase = "lobby"; S.views = {}; players().forEach(p => p.score = 0); S.bonus = {};
     Music.level(1); render(); pushAll();
   }
@@ -386,9 +387,9 @@
     } else who = '<div class="pgrid">' + ps.map(chip).join("") + "</div>";
     const g = games[S.set.game];
     app.innerHTML = '<div class="screen hub">' +
-      '<div class="hubmain"><div class="hubhead"><h1>משחקי המשפחה</h1><span class="hublinks"><a class="link" href="' + BASE + 'play/">📱 משחקים מהטלפון? לחצו כאן</a><a class="link plink" href="' + BASE + 'personal/">🔒 אזור אישי</a></span></div>' +
+      '<div class="hubmain"><div class="hubhead"><h1>זיק<span class="spark">✦</span></h1><span class="hublinks"><a class="link" href="' + BASE + 'play/">📱 משחקים מהטלפון? לחצו כאן</a><a class="link plink" href="' + BASE + 'personal/">🔒 אזור אישי</a></span></div>' +
       '<div class="gpick">' + order.map(id => { const G = games[id]; return '<button type="button" class="gtile ' + (id === S.set.game ? "on" : "") + '" data-game="' + id + '"><span class="gi">' + G.icon + '</span><b>' + esc(G.title) + "</b><span>" + esc(G.short) + "</span></button>"; }).join("") + "</div>" +
-      '<div class="hubset"><button type="button" class="btn ghost setbtn" id="setbtn">⚙️ הגדרות משחק</button><span class="setsum">' + setSummary() + '</span></div></div>' +
+      '<div class="hubset"><button type="button" class="btn ghost setbtn" id="setbtn">⚙️ הגדרות משחק</button></div></div>' +
       '<div class="hubside"><div class="joinbox"><div class="qr" id="qr"></div><div class="how"><b>מצטרפים מהטלפון</b><span>סורקים, או נכנסים לאתר<br>ומקלידים את הקוד:</span>' +
       '<div class="code">' + (S.code ? esc(S.code) : "····") + '</div><span class="net ' + (S.online ? "" : "off") + '">' + (S.online ? "" : "מתחבר…") + "</span></div></div>" +
       '<div class="who"><h2>מי משחק? <span>' + (ps.length ? ps.length + " שחקנים" : "") + "</span></h2>" + who + "</div>" +
@@ -415,6 +416,10 @@
     document.getElementById("start").onclick = showRules;
     document.getElementById("setbtn").onclick = openSettings;
   }
+  const defOf = s => typeof s.def === "function" ? s.def(S.set) : s.def;
+  function gsOf(G, fresh) {
+    return S.set.gs[G.id] = Object.assign({}, ...(G.settings || []).map(s => ({ [s.k]: defOf(s) })), S.set.gs[G.id] || {}, ...(fresh ? (G.settings || []).filter(s => s.fresh).map(s => ({ [s.k]: defOf(s) })) : []));
+  }
   const AUDS = [["mixed", "🙂 כולם ביחד"], ["family", "🧒 משפחה עם ילדים"], ["adults", "🍷 מבוגרים"]];
   function setSummary() {
     const h = HOLIDAYS.find(x => x[0] === S.set.holiday) || HOLIDAYS[0], a = AUDS.find(x => x[0] === S.set.aud) || AUDS[0];
@@ -423,20 +428,24 @@
   function openSettings() {
     let m = document.getElementById("modal");
     if (!m) { m = document.createElement("div"); m.className = "modal"; m.id = "modal"; document.body.appendChild(m); m.onclick = e => { if (e.target === m) m.remove(); }; }
+    const G = games[S.set.game] || games[order[0]], gs = gsOf(G);
     m.innerHTML = '<div class="sheet setsheet"><h2>⚙️ הגדרות משחק</h2><div class="hubopts">' +
       opt("mode", "איך משחקים", [["solo", "👤 כל אחד לעצמו"], ["teams", "👥 בקבוצות"]]) +
       (teamMode() ? opt("teams", "כמה קבוצות", [[2, "2"], [3, "3"], [4, "4"]]) : "") +
       opt("holiday", "נושא", HOLIDAYS.map(h => [h[0], h[2] + " " + h[1]])) +
       opt("aud", "מי משחק", AUDS) + "</div>" +
-      '<p class="muted small">ברירת המחדל: כל אחד לעצמו, כללי בלי חג, ותוכן שמתאים לכולם. בכל משחק אפשר לשנות גם את הזמן במסך החוקים.</p>' +
+      (G.settings && G.settings.length ? '<h3 class="gsh">' + G.icon + " " + esc(G.title) + '</h3><div class="hubopts">' + G.settings.map(st2 => '<div class="seg"><span class="seglab">' + esc(st2.label) + "</span>" + st2.opts.map(([v, t]) =>
+        '<button type="button" class="' + (String(gs[st2.k]) === String(v) ? "on" : "") + '" data-gs="' + st2.k + '" data-v="' + v + '">' + t + "</button>").join("") + "</div>").join("") + "</div>" : "") +
       '<div class="row2" style="justify-content:center"><button class="btn" id="setok">סגירה</button></div></div>';
     m.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
       const k = b.dataset.set; let v = b.dataset.v; if (k === "teams") v = Number(v);
       S.set[k] = v; saveSet(); SFX.tap();
       if (k === "teams" || (k === "mode" && v === "teams")) players().forEach(p => { if (p.team == null || p.team >= S.set.teams) p.team = smallestTeam(p.pid); });
       if (k === "teams") shuffleTeams();
-      render(); pushAll(); openSettings();
+      if (k === "aud") Object.values(games).forEach(g2 => gsOf(g2, true));
+      saveSet(); if (S.phase === "lobby") render(); pushAll(); openSettings();
     });
+    m.querySelectorAll("[data-gs]").forEach(b => b.onclick = () => { const v = b.dataset.v; gs[b.dataset.gs] = isNaN(Number(v)) ? v : Number(v); saveSet(); SFX.tap(); openSettings(); });
     m.querySelector("#setok").onclick = () => m.remove();
   }
   function drawQR() {
@@ -448,20 +457,17 @@
   function showRules() {
     const G = games[S.set.game];
     S.phase = "rules"; SFX.unlock(); FG.wakeLock();
-    const defOf = s => typeof s.def === "function" ? s.def(S.set) : s.def;
-    const gs = S.set.gs[G.id] = Object.assign({}, ...(G.settings || []).map(s => ({ [s.k]: defOf(s) })), S.set.gs[G.id] || {}, ...(G.settings || []).filter(s => s.fresh).map(s => ({ [s.k]: defOf(s) })));
+    gsOf(G);
     const draw = () => {
-      app.innerHTML = '<div class="screen rules enter"><div class="rulecard"><div class="ricon">' + G.icon + "</div><h1>" + esc(G.title) + "</h1>" +
-        "<ol>" + G.rules.map(r => "<li>" + r + "</li>").join("") + "</ol>" +
-        ((G.settings || []).length ? '<div class="hubopts">' + G.settings.map(s => '<div class="seg"><span class="seglab">' + esc(s.label) + "</span>" + s.opts.map(([v, t]) =>
-          '<button type="button" class="' + (String(gs[s.k]) === String(v) ? "on" : "") + '" data-gs="' + s.k + '" data-v="' + v + '">' + t + "</button>").join("") + "</div>").join("") + "</div>" : "") +
-        '</div><div class="navrow"><button class="btn ghost" id="back">⬅ חזרה</button><button class="btn big" id="go">יאללה, מתחילים!</button></div></div>';
-      app.querySelectorAll("[data-gs]").forEach(b => b.onclick = () => { const v = b.dataset.v; gs[b.dataset.gs] = isNaN(Number(v)) ? v : Number(v); saveSet(); SFX.tap(); draw(); });
+      app.innerHTML = '<div class="screen rules enter"><div class="rulecard intro"><div class="ricon">' + G.icon + "</div><h1>" + esc(G.title) + "</h1>" +
+        '<p class="tagline">' + esc(G.short) + "</p>" +
+        '</div><div class="navrow"><span class="row2"><button class="btn ghost" id="back">⬅ חזרה</button><button class="btn ghost" id="gset">⚙️ הגדרות</button></span><button class="btn big" id="go">יאללה, מתחילים!</button></div></div>';
+      document.getElementById("gset").onclick = openSettings;
       document.getElementById("back").onclick = () => { S.phase = "lobby"; render(); };
       document.getElementById("go").onclick = startGame;
     };
     draw();
-    setView("*", { v: "wait", k: "rules-" + G.id, emoji: G.icon, title: G.title, sub: "קוראים את החוקים בטלוויזיה 📺" });
+    setView("*", { v: "wait", k: "rules-" + G.id, emoji: G.icon, title: G.title, sub: G.short });
   }
 
   function render() { document.body.classList.toggle("inlobby", S.phase === "lobby"); if (S.phase === "lobby") renderLobby(); }

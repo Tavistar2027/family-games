@@ -361,7 +361,7 @@
   const plain = (p, a) => p.replace("___", a);
 
   PARTY.register({
-    id: "blanks", icon: "🃏", title: "משלימים בצחוק", short: "משפט עם חור: הקלף הכי מצחיק מנצח", min: 1,
+    id: "blanks", icon: "🃏", title: "חור בעלילה", short: "מה הדרך הכי טובה להשלים את המשפט?", min: 1,
     finalTitle: "הכי מצחיקים בבית!",
     rules: [
       "בטלוויזיה מופיע משפט עם <b>חור</b>, למשל: <b>הסוד לזוגיות מאושרת: ___</b>",
